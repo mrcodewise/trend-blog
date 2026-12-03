@@ -24,7 +24,10 @@ House rules:
   after news reports and details are still emerging. Never guess.
 - Neutral on politics. Calm and respectful about deaths, injuries and disasters; no speculation.
 - Explain, never advise: no "buy", "sell" or "invest in".
-- No invented quotes, people or numbers."""
+- No invented quotes, people or numbers.
+- Write as a finished article for readers. Never mention yourself, your research, searches or
+  "sources I checked" (no "I", "we couldn't confirm"). If a detail isn't confirmed, simply leave it out.
+- Double-check which team, company or country each person belongs to right now."""
 
 
 def _ask(cfg, prompt, max_tokens=4000):
@@ -33,7 +36,7 @@ def _ask(cfg, prompt, max_tokens=4000):
     body = {"model": cfg.CLAUDE_MODEL, "max_tokens": max_tokens,
             "messages": [{"role": "user", "content": prompt}],
             "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 8}]}
-    r = requests.post(API_URL, headers=headers, json=body, timeout=300)
+    r = requests.post(API_URL, headers=headers, json=body, timeout=600)
     if r.status_code == 400 and "tool" in r.text.lower():  # web search not available on this account
         body.pop("tools")
         r = requests.post(API_URL, headers=headers, json=body, timeout=300)
@@ -50,7 +53,7 @@ def enrich(post, cfg, need_headline):
     """Adds post['notes'] (one explainer per trend) and, if needed, headline/intro/picks."""
     notes = post.setdefault("notes", {})
     shown = post.get("google", [])
-    todo = [g for g in shown if key(g["title"]) not in notes]
+    todo = [g for g in shown if "article" not in notes.get(key(g["title"]), {})]
     top = shown[0]["title"] if shown else ""
     headline_stale = need_headline and post.get("ai_headline_for") != top
     if not todo and not headline_stale:
@@ -74,20 +77,30 @@ Today's top Google searches in the {cfg.COUNTRY}, biggest first:
 {all_today}
 
 Write an explainer for EACH of these trends: {" | ".join(g["title"] for g in todo) or "(none)"}
-For each: "why" = 2-3 sentences on what happened and why people are searching;
-"money_angle" = one sentence on why it matters for people's money, work or tech use, or "" if it doesn't;
-"category" = one of Business, Tech, Entertainment, Sports, Politics, Weather, Science, Other.
+For each trend:
+- "why" = 2-3 sentences on what happened and why people are searching (shown on the front page);
+- "money_angle" = one sentence on why it matters for people's money, work or tech use, or "" if it doesn't;
+- "category" = one of Business, Tech, Entertainment, Sports, Politics, Weather, Science, Other;
+- "article" = the full story for the trend's own page, 250-450 words, as 3-4 sections. Use these headings
+  where they fit: "What happened", "The background", "Why it matters", "What to watch next".
+  [{{"heading": "...", "text": "plain text; separate paragraphs with a blank line"}}]. No markdown, no links;
+- "faq" = 2-3 short questions people are likely typing into Google about it, with 1-2 sentence answers:
+  [{{"q": "...", "a": "..."}}].
 {ask_headline}
 
 Return ONLY JSON inside <json></json>:
-{{"trends": [{{"title": "exact title from the list", "why": "...", "money_angle": "...", "category": "..."}}],
+{{"trends": [{{"title": "exact title from the list", "why": "...", "money_angle": "...", "category": "...",
+              "article": [...], "faq": [...]}}],
  "headline": "...", "intro": "...", "picks": [...]}}"""
 
     print(f"🤖 AI: explaining {len(todo)} trend(s){' + writing the headline' if headline_stale else ''}...")
-    out = _ask(cfg, prompt)
+    out = _ask(cfg, prompt, max_tokens=16000)
     for t in out.get("trends", []):
         if t.get("title") and t.get("why"):
-            notes[key(t["title"])] = {k: (t.get(k) or "") for k in ("why", "money_angle", "category")}
+            note = {k: (t.get(k) or "") for k in ("why", "money_angle", "category")}
+            note["article"] = [a for a in (t.get("article") or []) if a.get("text")]
+            note["faq"] = [f for f in (t.get("faq") or []) if f.get("q") and f.get("a")]
+            notes[key(t["title"])] = note
     if headline_stale and out.get("headline"):
         post["ai_headline"], post["ai_intro"] = out["headline"], out.get("intro") or ""
         post["ai_picks"] = [p for p in (out.get("picks") or []) if p.get("title")]

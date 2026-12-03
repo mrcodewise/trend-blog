@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% set name = trend.title | cap %}
+{% set url = cfg.SITE_URL.rstrip('/') ~ '/' ~ trend.page %}
+{% block title %}Why is "{{ name }}" trending? · {{ cfg.SITE_NAME }}{% endblock %}
+{% block description %}{{ trend.why or ('Why ' ~ name ~ ' is trending on Google on ' ~ (post.date | nicedate) ~ '.') }}{% endblock %}
+{% block ogtitle %}Why is "{{ name }}" trending?{% endblock %}
+{% block ogdesc %}{{ trend.why or cfg.SITE_TAGLINE }}{% endblock %}
+{% block ogtype %}article{% endblock %}
+{% block head %}
+<link rel="canonical" href="{{ url }}">
+{% if not trend.article %}<meta name="robots" content="noindex, follow">{% endif %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "NewsArticle",
+  "headline": "Why is \"" ~ name ~ "\" trending?", "datePublished": post.date, "dateModified": post.date,
+  "description": trend.why or "", "mainEntityOfPage": url,
+  "author": {"@type": "Organization", "name": cfg.SITE_NAME},
+  "publisher": {"@type": "Organization", "name": cfg.SITE_NAME}} | tojson }}</script>
+{% if trend.faq %}<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "FAQPage",
+  "mainEntity": trend.faq | map(attribute="q") | list | zip_faq(trend.faq)} | tojson }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+<section class="band"><div class="wrap story-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Today</a> › <a href="../posts/{{ post.date }}.html">{{ post.date | nicedate }}</a>{% if trend.category %} › <a href="../topics/{{ trend.category | slug }}.html">{{ trend.category }}</a>{% endif %}</nav>
+  <div class="kick">{{ trend.traffic }} Google searches{% if trend.category %} · {{ trend.category }}{% endif %} · {{ post.date | nicedate }}</div>
+  <h1>Why is "{{ name }}" trending?</h1>
+  {% if trend.why %}<p class="lede">{{ trend.why }}</p>{% else %}<p class="lede">Search interest in "{{ name }}" jumped on {{ post.date | nicedate }}. The latest reporting is linked below.</p>{% endif %}
+  {% if trend.money_angle %}<p class="money"><strong>Why it matters for you:</strong> {{ trend.money_angle }}</p>{% endif %}
+
+  <div class="share">Share:
+    <a href="https://x.com/intent/post?url={{ url | urlencode }}&text={{ ('Why is ' ~ name ~ ' trending?') | urlencode }}" target="_blank" rel="noopener">X</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ url | urlencode }}" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text={{ ('Why is ' ~ name ~ ' trending? ' ~ url) | urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.reddit.com/submit?url={{ url | urlencode }}&title={{ ('Why is ' ~ name ~ ' trending?') | urlencode }}" target="_blank" rel="noopener">Reddit</a>
+  </div>
+
+  {% for sec in trend.article %}
+  <h2>{{ sec.heading }}</h2>
+  {% for para in sec.text | paras %}<p>{{ para }}</p>{% endfor %}
+  {% endfor %}
+
+  {% if trend.faq %}
+  <h2>Questions people are asking</h2>
+  <div class="faq">{% for f in trend.faq %}<details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+  {% endif %}
+
+  {% if trend.news %}
+  <h2>Read the reporting</h2>
+  <ul class="sources">{% for n in trend.news[:4] %}<li><a href="{{ n.url }}" rel="nofollow noopener" target="_blank">{{ n.title }}</a> <span class="src">· {{ n.source }}</span></li>{% endfor %}</ul>
+  {% endif %}
+  <p class="meta"><a href="{{ trend.explore_url }}" rel="nofollow noopener" target="_blank">See the search chart on Google Trends ↗</a></p>
+
+  {% if trend.earlier %}
+  <h2>It trended before</h2>
+  <ul class="related">{% for e in trend.earlier | reverse %}<li><a href="../{{ e.page }}">{{ e.date | nicedate }}</a></li>{% endfor %}</ul>
+  {% endif %}
+</div></section>
+
+{% if others %}
+<section class="band picks-band"><div class="wrap">
+  <h2 class="sec">Also trending on {{ post.date | nicedate }}</h2>
+  <div class="picks">{% for o in others %}<a class="pick" href="../{{ o.page }}"><span class="stat">{{ o.traffic }} searches{% if o.category %} · {{ o.category }}{% endif %}</span><h3>{{ o.title | cap }}</h3>{% if o.why %}<p>{{ o.why | truncate(140) }}</p>{% endif %}</a>{% endfor %}</div>
+  <p><a href="../posts/{{ post.date }}.html">See the full {{ post.date | nicedate }} roundup →</a></p>
+</div></section>
+{% endif %}
+{% endblock %}

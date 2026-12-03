@@ -25,7 +25,10 @@
 {% endif %}
 <meta property="og:site_name" content="{{ cfg.SITE_NAME }}">
 <meta property="og:title" content="{% block ogtitle %}{{ cfg.SITE_NAME }}{% endblock %}">
-<meta property="og:description" content="{{ cfg.SITE_TAGLINE }}">
+<meta property="og:description" content="{% block ogdesc %}{{ cfg.SITE_TAGLINE }}{% endblock %}">
+<meta property="og:type" content="{% block ogtype %}website{% endblock %}">
+<meta name="twitter:card" content="summary">
+{% block head %}{% endblock %}
 </head>
 <body>
 <header class="band top">
@@ -33,11 +36,17 @@
     <a class="logo" href="{{ prefix }}index.html">{{ cfg.SITE_NAME }}<span class="dot">.</span></a>
     <div class="meta">{{ cfg.SITE_TAGLINE }}</div>
   </div>
+  <nav class="wrap sitenav" aria-label="Sections">
+    <a href="{{ prefix }}index.html">Today</a>
+    {% for t in topics %}<a href="{{ prefix }}topics/{{ t.slug }}.html">{{ t.name }}</a>{% endfor %}
+    <a href="{{ prefix }}index.html#archive">Archive</a>
+    <a href="{{ prefix }}about.html">About</a>
+  </nav>
 </header>
 {% block content %}{% endblock %}
 <footer class="band foot">
   <div class="wrap">
-    <p class="meta">© {{ year }} {{ cfg.SITE_NAME }} · Data: Google Trends RSS, YouTube Data API, plus hand-picked X and Instagram trends. Trends change hourly, so each post is a snapshot.</p>
+    <p class="meta">© {{ year }} {{ cfg.SITE_NAME }} · Data: Google Trends and the YouTube Data API. Trends change hourly, so each day's page is a snapshot.</p>
     <p class="meta"><a href="{{ prefix }}about.html">About</a> · <a href="{{ prefix }}contact.html">Contact</a> · <a href="{{ prefix }}privacy.html">Privacy policy</a> · <a href="{{ prefix }}feed.xml">RSS feed</a> · <a href="{{ prefix }}index.html#archive">Archive</a></p>
     <p class="meta">Trend explanations are written with the help of AI, based on the linked news reports. Nothing here is financial advice.</p>
   </div>

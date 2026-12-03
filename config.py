@@ -9,12 +9,14 @@ Secret keys (Claude, YouTube) never go in this file, because it is public on Git
 import os
 
 SITE_NAME = "Why Trending Today"
-SITE_TAGLINE = "Today's top trends on Google, X, YouTube and Instagram, and why they're trending"
+SITE_TAGLINE = "What America is searching for today, and why it matters"
 SITE_URL = "https://whytrendingtoday.com"
 
 COUNTRY = "US"          # 2-letter country code: US, IN, GB, CA, AU ...
 TOP_N = 5               # how many items per platform
 TIMEZONE = "America/New_York"   # decides which day a post belongs to
+LATIN_ONLY = True       # hide trends written in other alphabets (e.g. Korean, Arabic)
+SHOW_PICKS = False      # show the "Content picks" (video ideas) box on the public site
 
 # Google Analytics 4 "Measurement ID" (looks like G-ABC123XYZ). Leave "" until you have one.
 GA_MEASUREMENT_ID = ""

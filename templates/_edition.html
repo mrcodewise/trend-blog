@@ -13,7 +13,7 @@
       <h2>Search heat on Google</h2>
       <div class="meta">Approximate searches, {{ cfg.COUNTRY }}</div>
       {% for g in post.google %}
-      <div class="row{% if loop.first %} first{% endif %}"><span>{{ g.title | cap }}</span>
+      <div class="row{% if loop.first %} first{% endif %}"><a href="{{ prefix }}{{ g.page }}">{{ g.title | cap }}</a>
         <div class="track"><div class="fill" style="width: {{ [6, (g.traffic_num / top * 100) | round | int] | max }}%"></div></div>
         <span class="v">{{ g.traffic or '—' }}</span></div>
       {% endfor %}
@@ -23,19 +23,19 @@
 </section>
 
 <nav class="nav"><div class="scroll">
-  <a href="#google">Google</a>{% if post.x %}<a href="#x">X</a>{% endif %}{% if post.youtube %}<a href="#youtube">YouTube</a>{% endif %}{% if post.instagram %}<a href="#instagram">Instagram</a>{% endif %}{% if post.picks %}<a href="#picks">Content picks</a>{% endif %}
+  <a href="#google">Top searches</a>{% if post.x %}<a href="#x">X</a>{% endif %}{% if post.youtube %}<a href="#youtube">YouTube</a>{% endif %}{% if post.instagram %}<a href="#instagram">Instagram</a>{% endif %}{% if post.picks and cfg.SHOW_PICKS %}<a href="#picks">Content picks</a>{% endif %}
 </div></nav>
 
 <section class="band" id="google"><div class="wrap">
-  <h2 class="sec">Google: top searches</h2>
+  <h2 class="sec">Why it's trending</h2>
   <div class="grid">
   {% for g in post.google %}
     <article class="story"><div class="num">{{ loop.index }}</div><div>
-      <h3><a href="{{ g.explore_url }}">{{ g.title | cap }}</a></h3>
+      <h3><a href="{{ prefix }}{{ g.page }}">{{ g.title | cap }}</a></h3>
       <div class="stat">{{ g.traffic }} searches{% if g.category %} · {{ g.category }}{% endif %}</div>
       {% if g.why %}<p class="why">{{ g.why }}</p>{% endif %}
       {% if g.money_angle %}<p class="money"><strong>Why it matters:</strong> {{ g.money_angle }}</p>{% endif %}
-      {% for n in g.news[:2] %}<p class="newsline"><a href="{{ n.url }}" rel="nofollow noopener" target="_blank">{{ n.title }}</a> <span class="src">· {{ n.source }}</span></p>{% endfor %}
+      <p class="readmore"><a href="{{ prefix }}{{ g.page }}">{% if g.article %}Read the full story{% else %}More on this trend{% endif %} →</a></p>
     </div></article>
   {% else %}<p class="empty">No Google data yet. Run <code>python build.py</code>.</p>{% endfor %}
   </div>
@@ -86,7 +86,7 @@
 </div></section>
 {% endif %}
 
-{% if post.picks %}
+{% if post.picks and cfg.SHOW_PICKS %}
 <section class="band picks-band" id="picks"><div class="wrap">
   <h2 class="sec">Content picks for today</h2>
   <div class="picks">{% for p in post.picks %}<div class="pick"><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div>{% endfor %}</div>

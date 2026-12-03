@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} trends, explained · {{ cfg.SITE_NAME }}{% endblock %}
+{% block description %}Why these {{ topic.name | lower }} searches trended on Google, explained in plain English.{% endblock %}
+{% block ogtitle %}{{ topic.name }} trends, explained{% endblock %}
+{% block content %}
+<section class="band"><div class="wrap">
+  <div class="kick">Topic</div>
+  <h1 class="sec">{{ topic.name }}: what people searched, and why</h1>
+  <div class="picks">
+  {% for it in items %}
+    <a class="pick" href="../{{ it.trend.page }}">
+      <span class="stat">{{ it.date | nicedate }} · {{ it.trend.traffic }} searches</span>
+      <h3>{{ it.trend.title | cap }}</h3>
+      {% if it.trend.why %}<p>{{ it.trend.why | truncate(160) }}</p>{% endif %}
+    </a>
+  {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

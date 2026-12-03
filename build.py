@@ -17,6 +17,8 @@ import argparse
 import datetime as dt
 import http.server
 import json
+import re
+import unicodedata
 import shutil
 import socketserver
 import sys
@@ -48,6 +50,24 @@ def load_manual():
                  "   Tip: every item needs a comma between them, and text needs \"double quotes\".")
 
 
+TOPIC_ORDER = ["Business", "Tech", "Politics", "Sports", "Entertainment", "Weather", "Science", "Other"]
+
+
+def slugify(text):
+    s = re.sub(r"[^\w\s-]", "", unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()).strip().lower()
+    return re.sub(r"[\s_-]+", "-", s)[:70].strip("-") or "trend"
+
+
+def readable(title):
+    """True if the title uses the Latin alphabet (so Korean, Arabic, etc. can be hidden)."""
+    return all(not ch.isalpha() or ord(ch) < 0x250 for ch in title)
+
+
+def shown_trends(pool):
+    trends = [t for t in pool if readable(t["title"])] if config.LATIN_ONLY else list(pool)
+    return trends[: config.TOP_N]
+
+
 def today_str():
     """Today's date in your TIMEZONE (so a 9pm New York run counts as today, not tomorrow)."""
     try:
@@ -75,7 +95,7 @@ def collect(date_str, use_sample):
         else:
             fresh = fetchers.fetch_google(config.COUNTRY)
         post["google_pool"] = fetchers.merge_google(post.get("google_pool") or post.get("google") or [], fresh)
-        post["google"] = post["google_pool"][: config.TOP_N]
+        post["google"] = shown_trends(post["google_pool"])
         print(f"✅ Google: {len(fresh)} new, {len(post['google_pool'])} seen today, showing top {len(post['google'])}")
     except Exception as e:  # keep going even if one source fails
         print(f"⚠️  Google fetch failed ({e}). Keeping any earlier data.")
@@ -148,9 +168,12 @@ def build_site():
     for f in sorted(DATA.glob("*.json"), reverse=True):
         p = json.loads(f.read_text(encoding="utf-8"))
         p.setdefault("date", f.stem)
+        if p.get("google_pool"):
+            p["google"] = shown_trends(p["google_pool"])
         notes = p.get("notes", {})
         for g in p.get("google", []):
             g.update(notes.get(ai_writer.key(g["title"]), {}))
+            g["page"] = f"trends/{p['date']}-{slugify(g['title'])}.html"
         if not p.get("headline"):
             g = p.get("google") or []
             p["headline"] = p.get("ai_headline") or (
@@ -168,16 +191,51 @@ def build_site():
     env.filters["num"] = fmt_num
     env.filters["nicedate"] = nice_date
     env.filters["cap"] = lambda s: (s[:1].upper() + s[1:]) if s else s
-    common = {"cfg": config, "year": dt.date.today().year, "updated": posts[0]["date"]}
+    env.filters["slug"] = slugify
+    env.filters["zip_faq"] = lambda _qs, faq: [
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq]
+    env.filters["paras"] = lambda text: [x.strip() for x in re.split(r"\n\s*\n", text or "") if x.strip()]
+
+    # Topic hubs: every explained trend, grouped by category, newest first
+    topics = {}
+    for p in posts:
+        for g in p.get("google", []):
+            if g.get("category"):
+                topics.setdefault(g["category"], []).append({"trend": g, "date": p["date"]})
+    topic_list = [{"name": c, "slug": slugify(c), "count": len(topics[c])}
+                  for c in TOPIC_ORDER + sorted(set(topics) - set(TOPIC_ORDER)) if c in topics]
+    common = {"cfg": config, "year": dt.date.today().year, "updated": posts[0]["date"], "topics": topic_list}
 
     if SITE.exists():
         shutil.rmtree(SITE)
-    (SITE / "posts").mkdir(parents=True)
+    for sub in ("posts", "trends", "topics"):
+        (SITE / sub).mkdir(parents=True)
     shutil.copytree(ROOT / "static", SITE / "static")
 
     for p in posts:
         html = env.get_template("post.html").render(post=p, prefix="../", **common)
         (SITE / "posts" / f"{p['date']}.html").write_text(html, encoding="utf-8")
+
+    # One page per trend: the full story, FAQ, news links and related trends
+    trend_pages = []
+    seen_before = {}
+    for p in reversed(posts):  # oldest first, so we know where a trend appeared earlier
+        for g in p.get("google", []):
+            k = ai_writer.key(g["title"])
+            earlier = list(seen_before.get(k, []))
+            g["earlier"] = earlier
+            seen_before.setdefault(k, []).append({"date": p["date"], "page": g["page"]})
+    for p in posts:
+        for g in p.get("google", []):
+            others = [x for x in p["google"] if x is not g]
+            html = env.get_template("trend.html").render(trend=g, post=p, others=others, prefix="../", **common)
+            (SITE / g["page"]).write_text(html, encoding="utf-8")
+            if g.get("article"):  # only full stories go in the sitemap; thin pages stay out of Google
+                trend_pages.append(g["page"])
+
+    for t in topic_list:
+        html = env.get_template("topic.html").render(topic=t, items=topics[t["name"]][:60], prefix="../", **common)
+        (SITE / "topics" / f"{t['slug']}.html").write_text(html, encoding="utf-8")
 
     html = env.get_template("index.html").render(post=posts[0], posts=posts, prefix="", **common)
     (SITE / "index.html").write_text(html, encoding="utf-8")
@@ -200,6 +258,8 @@ def build_site():
         f"<description>{xml_escape(config.SITE_TAGLINE)}</description>{items}</channel></rss>",
         encoding="utf-8")
     urls = ([f"{base}/"] + [f"{base}/posts/{p['date']}.html" for p in posts]
+            + [f"{base}/{u}" for u in trend_pages]
+            + [f"{base}/topics/{t['slug']}.html" for t in topic_list]
             + [f"{base}/{n}.html" for n in ("about", "contact", "privacy")])
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -212,7 +272,7 @@ def build_site():
     if config.ADSENSE_CLIENT:
         pub = config.ADSENSE_CLIENT.replace("ca-", "")
         (SITE / "ads.txt").write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
-    print(f"🌐 Built {len(posts)} post(s) into the site/ folder")
+    print(f"🌐 Built {len(posts)} day(s), {sum(len(p.get('google', [])) for p in posts)} trend page(s) ({len(trend_pages)} full stories), {len(topic_list)} topic(s) into site/")
 
 
 def xml_escape(s):
