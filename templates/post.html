@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}{{ post.headline }} · {{ cfg.SITE_NAME }}{% endblock %}
+{% block title %}Trending on {{ post.date | nicedate }}: {% for g in post.google[:3] %}{{ g.name }}{{ ", " if not loop.last }}{% endfor %} explained{% endblock %}
+{% block head %}<link rel="canonical" href="{{ cfg.SITE_URL.rstrip('/') }}/posts/{{ post.date }}.html">{% endblock %}
 {% block description %}{{ post.intro or ("Why these searches are trending on " ~ (post.date | nicedate)) }}{% endblock %}
 {% block ogtitle %}{{ post.headline }}{% endblock %}
 {% block content %}

@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block title %}Why Is It Trending? Today's Top Google Searches Explained · {{ cfg.SITE_NAME }}{% endblock %}
+{% block description %}What America is searching for right now, and why. Updated every hour: {% for g in post.google[:3] %}{{ g.name }}{{ ", " if not loop.last }}{% endfor %} and more, explained in plain English.{% endblock %}
+{% block head %}<link rel="canonical" href="{{ cfg.SITE_URL.rstrip('/') }}/">{% endblock %}
 {% block content %}
 {% include "_edition.html" %}
 <section class="band" id="archive"><div class="wrap">

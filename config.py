@@ -28,6 +28,10 @@ ADSENSE_CLIENT = ""
 OWNER_NAME = ""          # your name or pen name
 CONTACT_EMAIL = ""       # e.g. hello@whytrendingtoday.com
 
+# IndexNow: tells Bing (and Yahoo, DuckDuckGo results that use Bing) about new pages within minutes.
+# Any 8-128 letters/numbers. Keep this one, or change it to your own.
+INDEXNOW_KEY = "wtt5f3a8b2c1d4e6f7a9b0c2d3e4f5a6b7"
+
 # AI writer: Claude explains why each trend is trending and writes the day's headline.
 AI_ENABLED = True
 CLAUDE_MODEL = "claude-sonnet-5-5"

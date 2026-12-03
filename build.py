@@ -87,6 +87,14 @@ def today_str():
         return dt.date.today().isoformat()
 
 
+def now_local():
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo(config.TIMEZONE))
+    except Exception:
+        return dt.datetime.now()
+
+
 def collect(date_str, use_sample):
     """Gather today's trends and save them as one blog post."""
     post_file = DATA / f"{date_str}.json"
@@ -96,6 +104,8 @@ def collect(date_str, use_sample):
     elif post.get("sample"):
         post = {}  # throw away test data when real data arrives
     post["date"] = date_str
+    t = now_local()
+    post["updated_at"] = f"{(t.hour % 12) or 12}:{t.minute:02d} {'AM' if t.hour < 12 else 'PM'} ET"
 
     # --- Google: add the newest trends to today's pool, show the biggest ---
     try:
@@ -226,6 +236,7 @@ def build_site():
     topic_list = [{"name": c, "slug": slugify(c), "count": len(topics[c]), "blurb": TOPIC_BLURBS.get(c, "")}
                   for c in TOPIC_ORDER + sorted(set(topics) - set(TOPIC_ORDER)) if c in topics]
     common = {"cfg": config, "year": dt.date.today().year, "updated": posts[0]["date"], "topics": topic_list,
+              "updated_at": posts[0].get("updated_at", ""),
               "build_id": dt.datetime.now().strftime("%Y%m%d%H%M")}
 
     if SITE.exists():
@@ -290,13 +301,21 @@ def build_site():
         f"<title>{xml_escape(config.SITE_NAME)}</title><link>{base}/</link>"
         f"<description>{xml_escape(config.SITE_TAGLINE)}</description>{items}</channel></rss>",
         encoding="utf-8")
-    urls = ([f"{base}/"] + [f"{base}/posts/{p['date']}.html" for p in posts]
-            + [f"{base}/{u}" for u in trend_pages]
-            + [f"{base}/topics/{t['slug']}.html" for t in topic_list]
-            + [f"{base}/{n}.html" for n in ("about", "contact", "privacy")])
+    stamp = now_local().isoformat(timespec="minutes")
+    entries = [(f"{base}/", stamp)]
+    entries += [(f"{base}/posts/{p['date']}.html", p["date"]) for p in posts]
+    entries += [(f"{base}/{u}", u.split("/")[1][:10]) for u in trend_pages]
+    entries += [(f"{base}/topics/{t['slug']}.html", stamp) for t in topic_list]
+    entries += [(f"{base}/{n}.html", posts[-1]["date"]) for n in ("about", "contact", "privacy")]
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
+        + "".join(f"<url><loc>{u}</loc><lastmod>{m}</lastmod></url>" for u, m in entries) + "</urlset>", encoding="utf-8")
+    # Pages that changed today: sent to Bing & co. via IndexNow after the site is published
+    today = posts[0]["date"]
+    fresh = [u for u, m in entries if m.startswith(today) or m == stamp]
+    (ROOT / "indexnow_urls.txt").write_text("\n".join(fresh), encoding="utf-8")
+    if config.INDEXNOW_KEY:
+        (SITE / f"{config.INDEXNOW_KEY}.txt").write_text(config.INDEXNOW_KEY, encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     domain = base.split("://", 1)[-1]
     if not domain.endswith((".github.io", ".netlify.app")):

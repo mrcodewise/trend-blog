@@ -1,5 +1,5 @@
 # The robot that keeps whytrendingtoday.com fresh.
-# Every 2 hours (and whenever you push a change) GitHub, for free:
+# Every hour (and whenever you push a change) GitHub, for free:
 #   1. fetches the newest Google trends (+ YouTube if you added a key)
 #   2. asks Claude to explain any new ones
 #   3. saves the day's data back into this repository (your archive)
@@ -8,7 +8,7 @@ name: Update the blog
 
 on:
   schedule:
-    - cron: "17 */2 * * *"      # every 2 hours, at :17 past (times are UTC)
+    - cron: "17 * * * *"        # every hour, at :17 past
   workflow_dispatch:            # adds a "Run workflow" button on the Actions tab
   push:
     branches: [main]
@@ -70,3 +70,6 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: Tell Bing & co. about new pages (IndexNow)
+        run: python indexnow.py

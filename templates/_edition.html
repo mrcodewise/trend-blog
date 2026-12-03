@@ -3,7 +3,7 @@
 <section class="band lead-band">
   <div class="wrap lead">
     <div>
-      <div class="kick">{{ post.date | nicedate }}</div>
+      <div class="kick">{{ post.date | nicedate }}{% if prefix == "" and updated_at %} · Updated {{ updated_at }}{% endif %}</div>
       <h1>{{ post.headline }}</h1>
       {% if post.intro %}<p class="intro">{{ post.intro }}</p>{% endif %}
     </div>

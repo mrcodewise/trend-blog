@@ -2,7 +2,7 @@
 {% from "_cards.html" import row %}
 {% set name = trend.name %}
 {% set url = cfg.SITE_URL.rstrip('/') ~ '/' ~ trend.page %}
-{% block title %}Why is "{{ name }}" trending? · {{ cfg.SITE_NAME }}{% endblock %}
+{% block title %}Why is "{{ name }}" trending? ({{ post.date | shortdate }}) · {{ cfg.SITE_NAME }}{% endblock %}
 {% block description %}{{ trend.why or ('Why ' ~ name ~ ' is trending on Google on ' ~ (post.date | nicedate) ~ '.') }}{% endblock %}
 {% block ogtitle %}Why is "{{ name }}" trending?{% endblock %}
 {% block ogdesc %}{{ trend.why or cfg.SITE_TAGLINE }}{% endblock %}
