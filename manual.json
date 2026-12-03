@@ -1,9 +1,10 @@
 {
-  "_how_to": "Optional. Set date to today's date (YYYY-MM-DD) and fill in any of the fields below; they are used only on that day. Leave headline empty to let the AI write it. Example X item: {\"title\": \"Topic\", \"stat\": \"50K posts\", \"summary\": \"One line on why.\", \"link\": \"https://trends24.in/united-states/\"}",
+  "_how_to": "Optional. Set date to today's date (YYYY-MM-DD) and fill in any fields; they are used only on that day. Leave headline empty to let the AI write it. 'takes' = your own line on a trend, shown as 'Our take', written as {\"trend name\": \"your sentence\"}.",
   "date": "",
   "headline": "",
   "intro": "",
   "x": [],
   "instagram": [],
-  "picks": []
+  "picks": [],
+  "takes": {}
 }

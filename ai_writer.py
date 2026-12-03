@@ -83,6 +83,9 @@ For each trend:
 - "why" = 2-3 sentences on what happened and why people are searching (shown on the front page);
 - "money_angle" = one sentence on why it matters for people's money, work or tech use, or "" if it doesn't;
 - "category" = one of Business, Tech, Entertainment, Sports, Politics, Weather, Science, Other;
+- "skip" = true if the trend is mainly about sexual/adult content, graphic violence or gore, self-harm,
+  hate, a private (non-famous) person, or anything else Google AdSense does not allow ads next to;
+  otherwise false. (News about a public figure's death is fine when written calmly and respectfully.)
 - "display" = the trend written properly for a headline, with correct capitals and punctuation
   (e.g. "Ayo Dosunmu", "Washington vs. USC", "Texas A&M basketball", "Winter weather advisory");
 - "subtopic" = a 1-3 word label readers recognise, e.g. "NBA", "College basketball", "Colombian soccer",
@@ -106,6 +109,7 @@ Return ONLY JSON inside <json></json>:
             note = {k: (t.get(k) or "") for k in ("why", "money_angle", "category", "subtopic", "display")}
             note["article"] = [a for a in (t.get("article") or []) if a.get("text")]
             note["faq"] = [f for f in (t.get("faq") or []) if f.get("q") and f.get("a")]
+            note["skip"] = bool(t.get("skip"))
             notes[key(t["title"])] = note
     if headline_stale and out.get("headline"):
         post["ai_headline"], post["ai_intro"] = out["headline"], out.get("intro") or ""

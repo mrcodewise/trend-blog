@@ -119,3 +119,4 @@ code{background:var(--card);padding:1px 5px;border-radius:3px}
 @media (max-width:640px){.sitenav{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}.sitenav a{flex:none}}
 .front .side .item,.front .lead-item{display:block}
 [hidden]{display:none!important}
+.take{border-left:3px solid var(--ink);padding:4px 0 4px 12px;font-style:italic}

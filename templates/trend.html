@@ -27,6 +27,7 @@
   <div class="kick">{{ trend.traffic }} Google searches{% if trend.category %} · {{ trend.category }}{% endif %} · {{ post.date | nicedate }}</div>
   <h1>Why is "{{ name }}" trending?</h1>
   {% if trend.why %}<p class="lede">{{ trend.why }}</p>{% else %}<p class="lede">Search interest in "{{ name }}" jumped on {{ post.date | nicedate }}. The latest reporting is linked below.</p>{% endif %}
+  {% if trend.take %}<p class="take"><strong>Our take:</strong> {{ trend.take }}</p>{% endif %}
   {% if trend.money_angle %}<p class="money"><strong>Why it matters for you:</strong> {{ trend.money_angle }}</p>{% endif %}
 
   <div class="share">Share:

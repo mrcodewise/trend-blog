@@ -73,8 +73,11 @@ def readable(title):
     return all(not ch.isalpha() or ord(ch) < 0x250 for ch in title)
 
 
-def shown_trends(pool):
+def shown_trends(pool, notes=None):
+    """The trends that appear on the site: readable, not flagged as unsafe for ads, biggest first."""
+    notes = notes or {}
     trends = [t for t in pool if readable(t["title"])] if config.LATIN_ONLY else list(pool)
+    trends = [t for t in trends if not notes.get(ai_writer.key(t["title"]), {}).get("skip")]
     return trends[: config.TOP_N]
 
 
@@ -115,7 +118,7 @@ def collect(date_str, use_sample):
         else:
             fresh = fetchers.fetch_google(config.COUNTRY)
         post["google_pool"] = fetchers.merge_google(post.get("google_pool") or post.get("google") or [], fresh)
-        post["google"] = shown_trends(post["google_pool"])
+        post["google"] = shown_trends(post["google_pool"], post.get("notes"))
         print(f"✅ Google: {len(fresh)} new, {len(post['google_pool'])} seen today, showing top {len(post['google'])}")
     except Exception as e:  # keep going even if one source fails
         print(f"⚠️  Google fetch failed ({e}). Keeping any earlier data.")
@@ -140,6 +143,8 @@ def collect(date_str, use_sample):
     save_manual_into(post)
     if not use_sample:
         run_ai(post)
+        if post.get("google_pool"):  # drop anything the AI flagged as unsafe for ads
+            post["google"] = shown_trends(post["google_pool"], post.get("notes"))
     DATA.mkdir(parents=True, exist_ok=True)
     post_file.write_text(json.dumps(post, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"💾 Saved {post_file.relative_to(ROOT)}")
@@ -168,6 +173,8 @@ def save_manual_into(post):
     for key in ("headline", "intro", "x", "instagram", "picks"):
         if manual.get(key):
             post[key] = manual[key]
+    if manual.get("takes"):
+        post["takes"] = {ai_writer.key(k): v for k, v in manual["takes"].items() if v}
     post["headline_manual"] = bool(manual.get("headline"))
 
 
@@ -186,16 +193,21 @@ def nice_date(date_str):
 
 def build_site():
     posts = []
+    manual = load_manual()
     for f in sorted(DATA.glob("*.json"), reverse=True):
         p = json.loads(f.read_text(encoding="utf-8"))
         p.setdefault("date", f.stem)
         if p.get("google_pool"):
-            p["google"] = shown_trends(p["google_pool"])
+            p["google"] = shown_trends(p["google_pool"], p.get("notes"))
         notes = p.get("notes", {})
+        takes = dict(p.get("takes") or {})
+        if manual.get("date") == p["date"]:  # your latest "Our take" lines, even before the next fetch
+            takes.update({ai_writer.key(k): v for k, v in (manual.get("takes") or {}).items() if v})
         for g in p.get("google", []):
             g.update(notes.get(ai_writer.key(g["title"]), {}))
             g["page"] = f"trends/{p['date']}-{slugify(g['title'])}.html"
             g["cat_slug"] = slugify(g.get("category") or "other")
+            g["take"] = takes.get(ai_writer.key(g["title"]), "")
             g["name"] = g.get("display") or (g["title"][:1].upper() + g["title"][1:])
         if not p.get("headline"):
             g = p.get("google") or []

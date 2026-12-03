@@ -35,6 +35,7 @@
       <h3><a href="{{ prefix }}{{ g.page }}">{{ g.name }}</a></h3>
       <div class="stat">{{ g.traffic }} searches</div>
       {% if g.why %}<p class="why">{{ g.why }}</p>{% endif %}
+      {% if g.take %}<p class="take"><strong>Our take:</strong> {{ g.take }}</p>{% endif %}
       {% if g.money_angle %}<p class="money"><strong>Why it matters:</strong> {{ g.money_angle }}</p>{% endif %}
       <p class="readmore"><a href="{{ prefix }}{{ g.page }}">{% if g.article %}Read the full story{% else %}More on this trend{% endif %} →</a></p>
     </div></article>
