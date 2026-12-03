@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_cards.html" import card %}
 {% set name = trend.title | cap %}
 {% set url = cfg.SITE_URL.rstrip('/') ~ '/' ~ trend.page %}
 {% block title %}Why is "{{ name }}" trending? · {{ cfg.SITE_NAME }}{% endblock %}
@@ -22,6 +23,7 @@
 {% block content %}
 <section class="band"><div class="wrap story-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Today</a> › <a href="../posts/{{ post.date }}.html">{{ post.date | nicedate }}</a>{% if trend.category %} › <a href="../topics/{{ trend.category | slug }}.html">{{ trend.category }}</a>{% endif %}</nav>
+  <div class="tc-head cat-{{ trend.cat_slug }}"><span class="tc-ico">{{ icon(trend.icon, 26) }}</span>{% if trend.subtopic %}<span class="chip">{{ trend.subtopic }}</span>{% endif %}</div>
   <div class="kick">{{ trend.traffic }} Google searches{% if trend.category %} · {{ trend.category }}{% endif %} · {{ post.date | nicedate }}</div>
   <h1>Why is "{{ name }}" trending?</h1>
   {% if trend.why %}<p class="lede">{{ trend.why }}</p>{% else %}<p class="lede">Search interest in "{{ name }}" jumped on {{ post.date | nicedate }}. The latest reporting is linked below.</p>{% endif %}
@@ -59,7 +61,8 @@
 {% if others %}
 <section class="band picks-band"><div class="wrap">
   <h2 class="sec">Also trending on {{ post.date | nicedate }}</h2>
-  <div class="picks">{% for o in others %}<a class="pick" href="../{{ o.page }}"><span class="stat">{{ o.traffic }} searches{% if o.category %} · {{ o.category }}{% endif %}</span><h3>{{ o.title | cap }}</h3>{% if o.why %}<p>{{ o.why | truncate(140) }}</p>{% endif %}</a>{% endfor %}</div>
+  {% set top = (post.google | map(attribute="traffic_num") | max) or 1 %}
+  <div class="tgrid">{% for o in others %}{{ card(o, post.date, prefix, "small", 1, o.traffic_num, top) }}{% endfor %}</div>
   <p><a href="../posts/{{ post.date }}.html">See the full {{ post.date | nicedate }} roundup →</a></p>
 </div></section>
 {% endif %}

@@ -30,7 +30,8 @@
   <h2 class="sec">Why it's trending</h2>
   <div class="grid">
   {% for g in post.google %}
-    <article class="story"><div class="num">{{ loop.index }}</div><div>
+    <article class="story cat-{{ g.cat_slug }}"><div class="num">{{ loop.index }}</div><div>
+      <div class="tc-head"><span class="tc-ico">{{ icon(g.icon, 20) }}</span>{% if g.subtopic %}<span class="chip">{{ g.subtopic }}</span>{% endif %}</div>
       <h3><a href="{{ prefix }}{{ g.page }}">{{ g.title | cap }}</a></h3>
       <div class="stat">{{ g.traffic }} searches{% if g.category %} · {{ g.category }}{% endif %}</div>
       {% if g.why %}<p class="why">{{ g.why }}</p>{% endif %}

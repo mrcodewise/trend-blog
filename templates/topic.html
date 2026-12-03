@@ -1,19 +1,61 @@
 {% extends "base.html" %}
+{% from "_cards.html" import card %}
 {% block title %}{{ topic.name }} trends, explained · {{ cfg.SITE_NAME }}{% endblock %}
-{% block description %}Why these {{ topic.name | lower }} searches trended on Google, explained in plain English.{% endblock %}
+{% block description %}{{ topic.blurb }}{% endblock %}
 {% block ogtitle %}{{ topic.name }} trends, explained{% endblock %}
 {% block content %}
-<section class="band"><div class="wrap">
-  <div class="kick">Topic</div>
-  <h1 class="sec">{{ topic.name }}: what people searched, and why</h1>
-  <div class="picks">
-  {% for it in items %}
-    <a class="pick" href="../{{ it.trend.page }}">
-      <span class="stat">{{ it.date | nicedate }} · {{ it.trend.traffic }} searches</span>
-      <h3>{{ it.trend.title | cap }}</h3>
-      {% if it.trend.why %}<p>{{ it.trend.why | truncate(160) }}</p>{% endif %}
-    </a>
-  {% endfor %}
+{% set top = (all_items | map(attribute="best") | max) or 1 %}
+<section class="band topic-hero cat-{{ topic.slug }}"><div class="wrap">
+  <div class="th-row">
+    <span class="th-ico">{{ icon(topic.icon, 40) }}</span>
+    <div>
+      <div class="kick">Topic</div>
+      <h1>{{ topic.name }}</h1>
+      <p class="intro">{{ topic.blurb }}</p>
+    </div>
+  </div>
+  <div class="th-stats">
+    <div><b>{{ topic.count }}</b><span>trends explained</span></div>
+    {% if top_item %}<div><b>{{ top_item.trend.traffic }}</b><span>biggest: {{ top_item.trend.title | cap | truncate(32) }}</span></div>{% endif %}
+    <div><b>{{ updated | shortdate }}</b><span>last updated</span></div>
   </div>
 </div></section>
+
+{% if subtopics | length > 1 %}
+<nav class="filters wrap" aria-label="Filter by subtopic">
+  <button class="chip on" data-filter="">All</button>
+  {% for name, n in subtopics %}<button class="chip" data-filter="{{ name }}">{{ name }} <small>{{ n }}</small></button>{% endfor %}
+</nav>
+{% endif %}
+
+<section class="band"><div class="wrap">
+  {% if featured %}
+  <h2 class="sec">Biggest {{ topic.name | lower }} searches</h2>
+  <div class="feat">{% for i in featured %}{{ card(i.trend, i.date, prefix, "big", i.days | length, i.best, top) }}{% endfor %}</div>
+  {% endif %}
+  {% if items %}
+  <h2 class="sec" style="margin-top:36px">More {{ topic.name | lower }} trends</h2>
+  <div class="tgrid">{% for i in items %}{{ card(i.trend, i.date, prefix, "small", i.days | length, i.best, top) }}{% endfor %}</div>
+  {% endif %}
+  <p class="empty" id="nomatch" hidden>No trends in this group yet.</p>
+</div></section>
+
+<section class="band picks-band"><div class="wrap">
+  <h2 class="sec">Explore other topics</h2>
+  <div class="topic-links">{% for t in topics if t.slug != topic.slug %}<a class="tlink cat-{{ t.slug }}" href="{{ t.slug }}.html">{{ icon(t.icon, 20) }} {{ t.name }} <small>{{ t.count }}</small></a>{% endfor %}<a class="tlink" href="../index.html">Today's trends →</a></div>
+</div></section>
+
+<script>
+document.querySelectorAll('.filters .chip').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var f = btn.getAttribute('data-filter'), shown = 0;
+    document.querySelectorAll('.filters .chip').forEach(function (b) { b.classList.toggle('on', b === btn); });
+    document.querySelectorAll('.tcard').forEach(function (c) {
+      var ok = !f || c.getAttribute('data-sub') === f;
+      c.hidden = !ok; if (ok) shown++;
+    });
+    document.getElementById('nomatch').hidden = shown > 0;
+  });
+});
+</script>
 {% endblock %}

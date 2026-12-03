@@ -10,6 +10,8 @@ import re
 
 import requests
 
+from icons import ICON_NAMES
+
 API_URL = "https://api.anthropic.com/v1/messages"
 
 
@@ -30,12 +32,14 @@ House rules:
 - Double-check which team, company or country each person belongs to right now."""
 
 
-def _ask(cfg, prompt, max_tokens=4000):
+def _ask(cfg, prompt, max_tokens=4000, search=True):
     headers = {"x-api-key": cfg.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01",
                "content-type": "application/json"}
     body = {"model": cfg.CLAUDE_MODEL, "max_tokens": max_tokens,
             "messages": [{"role": "user", "content": prompt}],
             "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 8}]}
+    if not search:
+        body.pop("tools")
     r = requests.post(API_URL, headers=headers, json=body, timeout=600)
     if r.status_code == 400 and "tool" in r.text.lower():  # web search not available on this account
         body.pop("tools")
@@ -81,6 +85,9 @@ For each trend:
 - "why" = 2-3 sentences on what happened and why people are searching (shown on the front page);
 - "money_angle" = one sentence on why it matters for people's money, work or tech use, or "" if it doesn't;
 - "category" = one of Business, Tech, Entertainment, Sports, Politics, Weather, Science, Other;
+- "subtopic" = a 1-3 word label readers recognise, e.g. "NBA", "College basketball", "Colombian soccer",
+  "Arizona weather", "Stock market", "AI", "Movies";
+- "icon" = the best match from: {", ".join(ICON_NAMES)};
 - "article" = the full story for the trend's own page, 250-450 words, as 3-4 sections. Use these headings
   where they fit: "What happened", "The background", "Why it matters", "What to watch next".
   [{{"heading": "...", "text": "plain text; separate paragraphs with a blank line"}}]. No markdown, no links;
@@ -97,7 +104,7 @@ Return ONLY JSON inside <json></json>:
     out = _ask(cfg, prompt, max_tokens=16000)
     for t in out.get("trends", []):
         if t.get("title") and t.get("why"):
-            note = {k: (t.get(k) or "") for k in ("why", "money_angle", "category")}
+            note = {k: (t.get(k) or "") for k in ("why", "money_angle", "category", "subtopic", "icon")}
             note["article"] = [a for a in (t.get("article") or []) if a.get("text")]
             note["faq"] = [f for f in (t.get("faq") or []) if f.get("q") and f.get("a")]
             notes[key(t["title"])] = note
@@ -106,3 +113,22 @@ Return ONLY JSON inside <json></json>:
         post["ai_picks"] = [p for p in (out.get("picks") or []) if p.get("title")]
         post["ai_headline_for"] = top
     print("✅ AI: done")
+
+
+def label(post, cfg):
+    """Cheap one-time pass: adds a subtopic + icon to trends explained before those existed."""
+    notes = post.get("notes", {})
+    todo = [(k, n) for k, n in notes.items() if n.get("why") and not n.get("subtopic")]
+    if not todo:
+        return
+    lines = "\n".join(f"- {k} | {n.get('category')} | {n['why'][:200]}" for k, n in todo)
+    prompt = f"""For each trend below, give a 1-3 word "subtopic" readers recognise (e.g. "NBA", "College basketball",
+"Colombian soccer", "Arizona weather", "Stock market", "AI") and the best "icon" from: {", ".join(ICON_NAMES)}.
+Return ONLY JSON inside <json></json>: [{{"title": "exact title", "subtopic": "...", "icon": "..."}}]
+
+{lines}"""
+    print(f"🏷️  AI: labelling {len(todo)} older trend(s)...")
+    for t in _ask(cfg, prompt, max_tokens=2000, search=False):
+        n = notes.get(key(t.get("title", "")))
+        if n is not None:
+            n["subtopic"], n["icon"] = t.get("subtopic", ""), t.get("icon", "")

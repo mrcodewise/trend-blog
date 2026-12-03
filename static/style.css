@@ -89,3 +89,55 @@ code{background:var(--card);padding:1px 5px;border-radius:3px}
 a.pick{text-decoration:none;display:block}
 a.pick:hover{border-color:var(--red)}
 a.pick .stat{display:block;margin:0 0 6px;color:var(--mute)}
+/* Category colours, icons, cards and topic pages */
+.cat-business{--c:#15803d}.cat-tech{--c:#2563eb}.cat-politics{--c:#7c3aed}.cat-sports{--c:#ea580c}
+.cat-entertainment{--c:#db2777}.cat-weather{--c:#0284c7}.cat-science{--c:#0d9488}.cat-other{--c:#525252}
+.ico{flex:none;vertical-align:-3px}
+.sitenav a{display:inline-flex;align-items:center;gap:6px;border-bottom:3px solid transparent}
+.sitenav a .ico{color:var(--c,var(--mute))}
+.sitenav a.on{border-bottom-color:var(--c,var(--red));color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:4px;font:600 12.5px/1 Inter,system-ui,sans-serif;padding:5px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--c,var(--mute)) 12%,transparent);color:var(--c,var(--ink));border:0;white-space:nowrap}
+.chip.hot{--c:var(--red)}
+.tc-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.tc-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tc-ico{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--c,var(--ink));
+  background:color-mix(in srgb,var(--c,var(--mute)) 12%,transparent)}
+.story .tc-ico{width:32px;height:32px;border-radius:8px}
+.tcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--bg);border:1px solid var(--rule);
+  border-top:4px solid var(--c,var(--ink));border-radius:10px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.tcard h3{font-size:21px;margin:2px 0}
+.tcard p{margin:0;color:var(--ink);font-size:15px;line-height:1.5}
+.tcard.big h3{font-size:clamp(24px,2.6vw,30px)}
+.tcard.big p{font-size:16px}
+.tc-foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--mute);font-size:13px;font-weight:600}
+.tc-vol{display:flex;align-items:center;gap:8px}
+.tc-bar{width:60px;height:6px;border-radius:9px;background:var(--rule);overflow:hidden}
+.tc-bar span{display:block;height:100%;background:var(--c,var(--red))}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:16px}
+.feat .tcard:first-child{grid-column:1/-1}
+@media (min-width:900px){.feat{grid-template-columns:1.4fr 1fr 1fr}.feat .tcard:first-child{grid-column:auto;grid-row:span 2}.feat .tcard:first-child h3{font-size:36px}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.topic-hero{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--bg)),var(--bg));border-bottom:1px solid var(--rule)}
+.topic-hero h1{font-size:clamp(40px,6vw,64px)}
+.topic-hero .kick{color:var(--c);margin-bottom:4px}
+.th-row{display:flex;gap:20px;align-items:flex-start}
+.th-ico{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:18px;background:var(--c);color:#fff;flex:none}
+.th-stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:22px}
+.th-stats div{display:flex;flex-direction:column}
+.th-stats b{font:700 26px/1.1 Newsreader,Georgia,serif}
+.th-stats span{color:var(--mute);font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:18px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.filters .chip{cursor:pointer;font-size:14px;padding:9px 14px;min-height:40px;background:var(--card);color:var(--ink)}
+.filters .chip.on{background:var(--ink);color:var(--bg)}
+.filters small{opacity:.6;font-weight:600}
+.topic-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tlink{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);
+  text-decoration:none;font-weight:600;min-height:44px}
+.tlink .ico{color:var(--c,var(--ink))}
+.tlink:hover{border-color:var(--c,var(--red))}
+.tlink small{color:var(--mute)}
+@media (max-width:560px){.th-row{flex-direction:column;gap:12px}.th-ico{width:56px;height:56px}}
+@media (prefers-reduced-motion:reduce){.tcard{transition:none}.tcard:hover{transform:none}}
+@media (max-width:640px){.sitenav{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}.sitenav a{flex:none}}

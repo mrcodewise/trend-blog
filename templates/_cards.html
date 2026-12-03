@@ -1,0 +1,15 @@
+{# Reusable trend card. size = "big" or "small" #}
+{% macro card(t, date, prefix, size="small", days=1, best=0, top=1) -%}
+<a class="tcard {{ size }} cat-{{ t.cat_slug }}" href="{{ prefix }}{{ t.page }}" data-sub="{{ t.subtopic or '' }}">
+  <div class="tc-head">
+    <span class="tc-ico">{{ icon(t.icon, 22 if size == 'small' else 28) }}</span>
+    <span class="tc-tags">{% if t.subtopic %}<span class="chip">{{ t.subtopic }}</span>{% endif %}{% if days > 1 %}<span class="chip hot">Trended {{ days }} days</span>{% endif %}</span>
+  </div>
+  <h3>{{ t.title | cap }}</h3>
+  {% if t.why %}<p>{{ t.why | truncate(230 if size == 'big' else 130) }}</p>{% endif %}
+  <div class="tc-foot">
+    <span>{{ date | shortdate }}</span>
+    <span class="tc-vol"><span class="tc-bar"><span style="width: {{ [8, ((best or t.traffic_num or 0) / (top or 1) * 100) | round | int] | max }}%"></span></span>{{ t.traffic }} searches</span>
+  </div>
+</a>
+{%- endmacro %}

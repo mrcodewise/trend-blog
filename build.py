@@ -32,6 +32,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 import ai_writer
 import config
 import fetchers
+import icons
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data" / "posts"
@@ -51,6 +52,16 @@ def load_manual():
 
 
 TOPIC_ORDER = ["Business", "Tech", "Politics", "Sports", "Entertainment", "Weather", "Science", "Other"]
+TOPIC_BLURBS = {
+    "Business": "Markets, companies and money stories people are searching for, and what they mean for your wallet.",
+    "Tech": "Gadgets, apps and AI: the tech searches taking off today, explained simply.",
+    "Politics": "The political names and decisions people are looking up, explained without the spin.",
+    "Sports": "Big games, breakout players and trades: why these sports searches are spiking.",
+    "Entertainment": "Movies, music, TV and celebrities everyone's searching for right now.",
+    "Weather": "Storms, alerts and forecasts driving searches, and what they mean for your plans.",
+    "Science": "Discoveries, space and health news people want explained.",
+    "Other": "Everything else people can't stop searching for.",
+}
 
 
 def slugify(text):
@@ -133,6 +144,7 @@ def run_ai(post):
         return
     try:
         ai_writer.enrich(post, config, need_headline=not post.get("headline_manual"))
+        ai_writer.label(post, config)
     except Exception as e:  # never let the AI step stop the site from updating
         print(f"⚠️  AI writer failed ({e}). The page is built without explanations.")
 
@@ -174,6 +186,9 @@ def build_site():
         for g in p.get("google", []):
             g.update(notes.get(ai_writer.key(g["title"]), {}))
             g["page"] = f"trends/{p['date']}-{slugify(g['title'])}.html"
+            if g.get("icon") not in icons.ICON_NAMES:
+                g["icon"] = icons.guess_icon(g["title"], g.get("category"), g.get("why", ""))
+            g["cat_slug"] = slugify(g.get("category") or "other")
         if not p.get("headline"):
             g = p.get("google") or []
             p["headline"] = p.get("ai_headline") or (
@@ -191,18 +206,28 @@ def build_site():
     env.filters["num"] = fmt_num
     env.filters["nicedate"] = nice_date
     env.filters["cap"] = lambda s: (s[:1].upper() + s[1:]) if s else s
+    env.globals["icon"] = icons.icon  # available inside macros too
     env.filters["slug"] = slugify
+    env.filters["shortdate"] = lambda d: dt.date.fromisoformat(d).strftime("%b ") + str(dt.date.fromisoformat(d).day)
     env.filters["zip_faq"] = lambda _qs, faq: [
         {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq]
     env.filters["paras"] = lambda text: [x.strip() for x in re.split(r"\n\s*\n", text or "") if x.strip()]
 
-    # Topic hubs: every explained trend, grouped by category, newest first
+    # Topic hubs: one card per trend (latest day it trended), newest first
     topics = {}
     for p in posts:
         for g in p.get("google", []):
-            if g.get("category"):
-                topics.setdefault(g["category"], []).append({"trend": g, "date": p["date"]})
-    topic_list = [{"name": c, "slug": slugify(c), "count": len(topics[c])}
+            if not g.get("category"):
+                continue
+            group = topics.setdefault(g["category"], {})
+            k = ai_writer.key(g["title"])
+            if k in group:
+                group[k]["days"].append(p["date"])
+                group[k]["best"] = max(group[k]["best"], g.get("traffic_num", 0))
+            else:
+                group[k] = {"trend": g, "date": p["date"], "days": [p["date"]], "best": g.get("traffic_num", 0)}
+    topic_list = [{"name": c, "slug": slugify(c), "count": len(topics[c]), "icon": icons.CATEGORY_ICON.get(c, "trend"),
+                   "blurb": TOPIC_BLURBS.get(c, "")}
                   for c in TOPIC_ORDER + sorted(set(topics) - set(TOPIC_ORDER)) if c in topics]
     common = {"cfg": config, "year": dt.date.today().year, "updated": posts[0]["date"], "topics": topic_list}
 
@@ -213,7 +238,7 @@ def build_site():
     shutil.copytree(ROOT / "static", SITE / "static")
 
     for p in posts:
-        html = env.get_template("post.html").render(post=p, prefix="../", **common)
+        html = env.get_template("post.html").render(post=p, prefix="../", active="today", **common)
         (SITE / "posts" / f"{p['date']}.html").write_text(html, encoding="utf-8")
 
     # One page per trend: the full story, FAQ, news links and related trends
@@ -228,21 +253,32 @@ def build_site():
     for p in posts:
         for g in p.get("google", []):
             others = [x for x in p["google"] if x is not g]
-            html = env.get_template("trend.html").render(trend=g, post=p, others=others, prefix="../", **common)
+            html = env.get_template("trend.html").render(trend=g, post=p, others=others, prefix="../",
+                                                         active=g["cat_slug"], **common)
             (SITE / g["page"]).write_text(html, encoding="utf-8")
             if g.get("article"):  # only full stories go in the sitemap; thin pages stay out of Google
                 trend_pages.append(g["page"])
 
     for t in topic_list:
-        html = env.get_template("topic.html").render(topic=t, items=topics[t["name"]][:60], prefix="../", **common)
+        items = sorted(topics[t["name"]].values(), key=lambda i: (i["date"], i["best"]), reverse=True)[:60]
+        recent = [i for i in items if i["date"] >= items[0]["date"][:8] + "01"] or items  # this month
+        featured = sorted(recent, key=lambda i: i["best"], reverse=True)[:3]
+        rest = [i for i in items if i not in featured]
+        subs = {}
+        for i in items:
+            if i["trend"].get("subtopic"):
+                subs[i["trend"]["subtopic"]] = subs.get(i["trend"]["subtopic"], 0) + 1
+        html = env.get_template("topic.html").render(
+            topic=t, featured=featured, items=rest, all_items=items, subtopics=sorted(subs.items(), key=lambda x: -x[1]),
+            top_item=featured[0] if featured else None, prefix="../", active=t["slug"], **common)
         (SITE / "topics" / f"{t['slug']}.html").write_text(html, encoding="utf-8")
 
-    html = env.get_template("index.html").render(post=posts[0], posts=posts, prefix="", **common)
+    html = env.get_template("index.html").render(post=posts[0], posts=posts, prefix="", active="today", **common)
     (SITE / "index.html").write_text(html, encoding="utf-8")
 
     # About / Contact / Privacy: AdSense and readers expect these
     for name in ("about", "contact", "privacy"):
-        html = env.get_template(f"{name}.html").render(prefix="", **common)
+        html = env.get_template(f"{name}.html").render(prefix="", active=name, **common)
         (SITE / f"{name}.html").write_text(html, encoding="utf-8")
 
     # RSS feed + sitemap (help Google and readers find new posts)
