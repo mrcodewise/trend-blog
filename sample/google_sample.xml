@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample in the same format as https://trends.google.com/trending/rss?geo=US (used by the sample option of build.py) -->
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ht="https://trends.google.com/trending/rss" version="2.0">
+<channel>
+<title>Daily Search Trends</title>
+<item>
+  <title>brandon aiyuk</title>
+  <ht:approx_traffic>500K+</ht:approx_traffic>
+  <pubDate>Mon, 23 Nov 2026 12:00:00 -0800</pubDate>
+  <ht:news_item><ht:news_item_title>49ers release WR Brandon Aiyuk with roster exemption ending</ht:news_item_title><ht:news_item_url>https://www.espn.com/nfl/story/_/id/50575346/sources-49ers-releasing-wr-brandon-aiyuk</ht:news_item_url><ht:news_item_source>ESPN</ht:news_item_source></ht:news_item>
+</item>
+<item>
+  <title>jensen huang reinstated as ceo</title>
+  <ht:approx_traffic>1M+</ht:approx_traffic>
+  <pubDate>Mon, 23 Nov 2026 07:00:00 -0800</pubDate>
+  <ht:news_item><ht:news_item_title>Nvidia reinstates Jensen Huang as CEO</ht:news_item_title><ht:news_item_url>https://www.cbsnews.com/news/nvidia-reinstates-jensen-huang-ceo/</ht:news_item_url><ht:news_item_source>CBS News</ht:news_item_source></ht:news_item>
+  <ht:news_item><ht:news_item_title>Live updates: Jensen Huang reinstated as CEO of Nvidia</ht:news_item_title><ht:news_item_url>https://www.cnn.com/2026/11/23/business/live-news/jensen-huang-reinstated-as-ceo-of-nvidia</ht:news_item_url><ht:news_item_source>CNN</ht:news_item_source></ht:news_item>
+</item>
+<item>
+  <title>disney discontinues hulu standalone app</title>
+  <ht:approx_traffic>200K+</ht:approx_traffic>
+  <pubDate>Sun, 22 Nov 2026 18:00:00 -0800</pubDate>
+  <ht:news_item><ht:news_item_title>Is Disney Killing the Hulu App? What Actually Changes in December</ht:news_item_title><ht:news_item_url>https://allears.net/2026/11/23/is-disney-killing-the-hulu-app-what-actually-changes-in-december</ht:news_item_url><ht:news_item_source>AllEars.Net</ht:news_item_source></ht:news_item>
+</item>
+<item>
+  <title>colton mckivitz</title>
+  <ht:approx_traffic>200K+</ht:approx_traffic>
+  <pubDate>Sun, 22 Nov 2026 21:00:00 -0800</pubDate>
+</item>
+<item>
+  <title>avengers doomsday</title>
+  <ht:approx_traffic>100K+</ht:approx_traffic>
+  <pubDate>Mon, 23 Nov 2026 08:00:00 -0800</pubDate>
+</item>
+<item>
+  <title>gta 6 update</title>
+  <ht:approx_traffic>50K+</ht:approx_traffic>
+  <pubDate>Mon, 23 Nov 2026 04:00:00 -0800</pubDate>
+</item>
+</channel>
+</rss>

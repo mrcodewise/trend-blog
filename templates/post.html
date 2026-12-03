@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ post.headline }} · {{ cfg.SITE_NAME }}{% endblock %}
+{% block description %}{{ post.intro or ("Why these searches are trending on " ~ (post.date | nicedate)) }}{% endblock %}
+{% block ogtitle %}{{ post.headline }}{% endblock %}
+{% block content %}
+{% include "_edition.html" %}
+<section class="band"><div class="wrap"><a href="../index.html#archive">← All posts</a></div></section>
+{% endblock %}

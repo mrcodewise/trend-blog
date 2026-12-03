@@ -1,0 +1,263 @@
+"""
+BUILD YOUR TREND BLOG
+
+    python build.py              -> fetch today's trends + build the website
+    python build.py --serve      -> same, then open it in your browser
+    python build.py --no-fetch   -> rebuild only (after editing manual.json)
+    python build.py --sample     -> use built-in sample data (works offline)
+    python build.py --ai-only --date 2026-12-01  -> re-write the AI text for a saved day (no fetching)
+
+Every run adds the newest Google trends to today's pool, so running every 2 hours
+(the GitHub robot does this for you) catches the day's biggest stories.
+
+The finished website is written to the  site/  folder.
+Each day is saved in  data/posts/YYYY-MM-DD.json  so your blog keeps an archive.
+"""
+import argparse
+import datetime as dt
+import http.server
+import json
+import shutil
+import socketserver
+import sys
+import threading
+import webbrowser
+from email.utils import format_datetime
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+import ai_writer
+import config
+import fetchers
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "data" / "posts"
+SITE = ROOT / "site"
+SAMPLE = ROOT / "sample"
+
+
+def load_manual():
+    path = ROOT / "manual.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        sys.exit(f"\n❌ manual.json has a typo (line {e.lineno}, column {e.colno}): {e.msg}\n"
+                 "   Tip: every item needs a comma between them, and text needs \"double quotes\".")
+
+
+def today_str():
+    """Today's date in your TIMEZONE (so a 9pm New York run counts as today, not tomorrow)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo(config.TIMEZONE)).date().isoformat()
+    except Exception:  # no time-zone data on this computer: fall back to its own clock
+        return dt.date.today().isoformat()
+
+
+def collect(date_str, use_sample):
+    """Gather today's trends and save them as one blog post."""
+    post_file = DATA / f"{date_str}.json"
+    post = json.loads(post_file.read_text(encoding="utf-8")) if post_file.exists() else {}
+    if use_sample:
+        post["sample"] = True
+    elif post.get("sample"):
+        post = {}  # throw away test data when real data arrives
+    post["date"] = date_str
+
+    # --- Google: add the newest trends to today's pool, show the biggest ---
+    try:
+        if use_sample:
+            xml = (SAMPLE / "google_sample.xml").read_text(encoding="utf-8")
+            fresh = fetchers.parse_google_rss(xml, config.COUNTRY, None)
+        else:
+            fresh = fetchers.fetch_google(config.COUNTRY)
+        post["google_pool"] = fetchers.merge_google(post.get("google_pool") or post.get("google") or [], fresh)
+        post["google"] = post["google_pool"][: config.TOP_N]
+        print(f"✅ Google: {len(fresh)} new, {len(post['google_pool'])} seen today, showing top {len(post['google'])}")
+    except Exception as e:  # keep going even if one source fails
+        print(f"⚠️  Google fetch failed ({e}). Keeping any earlier data.")
+        post.setdefault("google", [])
+
+    # --- YouTube ---
+    try:
+        if use_sample:
+            data = json.loads((SAMPLE / "youtube_sample.json").read_text(encoding="utf-8"))
+            post["youtube"] = fetchers.parse_youtube_json(data)[: config.TOP_N]
+        elif config.YOUTUBE_API_KEY:
+            post["youtube"] = fetchers.fetch_youtube(config.YOUTUBE_API_KEY, config.COUNTRY, config.TOP_N)
+        else:
+            print("ℹ️  YouTube skipped (no YOUTUBE_API_KEY). See README step 6.")
+            post.setdefault("youtube", [])
+        if post.get("youtube"):
+            print(f"✅ YouTube: {len(post['youtube'])} videos")
+    except Exception as e:
+        print(f"⚠️  YouTube fetch failed ({e}). Check your API key.")
+        post.setdefault("youtube", [])
+
+    save_manual_into(post)
+    if not use_sample:
+        run_ai(post)
+    DATA.mkdir(parents=True, exist_ok=True)
+    post_file.write_text(json.dumps(post, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"💾 Saved {post_file.relative_to(ROOT)}")
+
+
+def run_ai(post):
+    if not config.AI_ENABLED:
+        return
+    if not config.ANTHROPIC_API_KEY:
+        print("ℹ️  AI writer skipped (no ANTHROPIC_API_KEY). See README step 6b.")
+        return
+    try:
+        ai_writer.enrich(post, config, need_headline=not post.get("headline_manual"))
+    except Exception as e:  # never let the AI step stop the site from updating
+        print(f"⚠️  AI writer failed ({e}). The page is built without explanations.")
+
+
+def save_manual_into(post):
+    """Use manual.json only on the day it is dated for, so old headlines never repeat."""
+    manual = load_manual()
+    if manual.get("date") != post["date"]:
+        if any(manual.get(k) for k in ("headline", "intro", "x", "instagram", "picks")):
+            print(f"ℹ️  manual.json is dated {manual.get('date') or '(no date)'}, not {post['date']}, so it isn't used today.")
+        return
+    for key in ("headline", "intro", "x", "instagram", "picks"):
+        if manual.get(key):
+            post[key] = manual[key]
+    post["headline_manual"] = bool(manual.get("headline"))
+
+
+def fmt_num(n):
+    n = int(n or 0)
+    for size, suffix in ((1_000_000_000, "B"), (1_000_000, "M"), (1_000, "K")):
+        if n >= size:
+            return f"{n / size:.1f}".rstrip("0").rstrip(".") + suffix
+    return str(n)
+
+
+def nice_date(date_str):
+    d = dt.date.fromisoformat(date_str)
+    return d.strftime("%A, %B ") + str(d.day) + d.strftime(", %Y")
+
+
+def build_site():
+    posts = []
+    for f in sorted(DATA.glob("*.json"), reverse=True):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        p.setdefault("date", f.stem)
+        notes = p.get("notes", {})
+        for g in p.get("google", []):
+            g.update(notes.get(ai_writer.key(g["title"]), {}))
+        if not p.get("headline"):
+            g = p.get("google") or []
+            p["headline"] = p.get("ai_headline") or (
+                f"Trending today: {g[0]['title'].capitalize()}" if g else "Today's trends")
+        p["intro"] = p.get("intro") or p.get("ai_intro", "")
+        p["picks"] = p.get("picks") or p.get("ai_picks", [])
+        posts.append(p)
+    if not posts:
+        sys.exit("No posts yet. Run:  python build.py --sample")
+    real = [p for p in posts if not p.get("sample")]
+    posts = real or posts  # sample days are only shown when there's no real data yet
+
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"),
+                      autoescape=select_autoescape(["html", "xml"]))
+    env.filters["num"] = fmt_num
+    env.filters["nicedate"] = nice_date
+    env.filters["cap"] = lambda s: (s[:1].upper() + s[1:]) if s else s
+    common = {"cfg": config, "year": dt.date.today().year, "updated": posts[0]["date"]}
+
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    (SITE / "posts").mkdir(parents=True)
+    shutil.copytree(ROOT / "static", SITE / "static")
+
+    for p in posts:
+        html = env.get_template("post.html").render(post=p, prefix="../", **common)
+        (SITE / "posts" / f"{p['date']}.html").write_text(html, encoding="utf-8")
+
+    html = env.get_template("index.html").render(post=posts[0], posts=posts, prefix="", **common)
+    (SITE / "index.html").write_text(html, encoding="utf-8")
+
+    # About / Contact / Privacy: AdSense and readers expect these
+    for name in ("about", "contact", "privacy"):
+        html = env.get_template(f"{name}.html").render(prefix="", **common)
+        (SITE / f"{name}.html").write_text(html, encoding="utf-8")
+
+    # RSS feed + sitemap (help Google and readers find new posts)
+    base = config.SITE_URL.rstrip("/")
+    items = "".join(
+        f"<item><title>{xml_escape(p['headline'])}</title>"
+        f"<link>{base}/posts/{p['date']}.html</link>"
+        f"<pubDate>{format_datetime(dt.datetime.fromisoformat(p['date']).replace(tzinfo=dt.timezone.utc))}</pubDate></item>"
+        for p in posts[:30])
+    (SITE / "feed.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+        f"<title>{xml_escape(config.SITE_NAME)}</title><link>{base}/</link>"
+        f"<description>{xml_escape(config.SITE_TAGLINE)}</description>{items}</channel></rss>",
+        encoding="utf-8")
+    urls = ([f"{base}/"] + [f"{base}/posts/{p['date']}.html" for p in posts]
+            + [f"{base}/{n}.html" for n in ("about", "contact", "privacy")])
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    domain = base.split("://", 1)[-1]
+    if not domain.endswith((".github.io", ".netlify.app")):
+        (SITE / "CNAME").write_text(domain + "\n", encoding="utf-8")  # tells GitHub Pages your domain
+    (SITE / ".nojekyll").write_text("", encoding="utf-8")
+    if config.ADSENSE_CLIENT:
+        pub = config.ADSENSE_CLIENT.replace("ca-", "")
+        (SITE / "ads.txt").write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    print(f"🌐 Built {len(posts)} post(s) into the site/ folder")
+
+
+def xml_escape(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def serve(port=8000):
+    handler = lambda *a, **k: http.server.SimpleHTTPRequestHandler(*a, directory=str(SITE), **k)
+    socketserver.TCPServer.allow_reuse_address = True
+    with socketserver.TCPServer(("127.0.0.1", port), handler) as httpd:
+        url = f"http://localhost:{port}/"
+        print(f"\n👀 Preview running at {url}   (press Ctrl+C to stop)")
+        threading.Timer(1, lambda: webbrowser.open(url)).start()
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\nStopped.")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Build the trend blog")
+    ap.add_argument("--sample", action="store_true", help="use offline sample data")
+    ap.add_argument("--no-fetch", action="store_true", help="only rebuild the site")
+    ap.add_argument("--serve", action="store_true", help="open a local preview")
+    ap.add_argument("--date", default=None, help="post date YYYY-MM-DD (default: today)")
+    ap.add_argument("--ai-only", action="store_true", help="re-write the AI text for a saved day, no fetching")
+    args = ap.parse_args()
+    args.date = args.date or today_str()
+
+    if args.ai_only:
+        f = DATA / f"{args.date}.json"
+        if not f.exists():
+            sys.exit(f"No saved day {args.date}")
+        post = json.loads(f.read_text(encoding="utf-8"))
+        post.pop("notes", None)
+        post.pop("ai_headline_for", None)
+        save_manual_into(post)
+        run_ai(post)
+        f.write_text(json.dumps(post, indent=2, ensure_ascii=False), encoding="utf-8")
+    elif not args.no_fetch:
+        collect(args.date, args.sample)
+    build_site()
+    if args.serve:
+        serve()
+
+
+if __name__ == "__main__":
+    main()

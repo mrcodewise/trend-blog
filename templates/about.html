@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About · {{ cfg.SITE_NAME }}{% endblock %}
+{% block description %}What {{ cfg.SITE_NAME }} is and how it's made.{% endblock %}
+{% block content %}
+<section class="band"><div class="wrap page">
+  <h1>About {{ cfg.SITE_NAME }}</h1>
+  <p>Every day, millions of people search for the same few things at once. {{ cfg.SITE_NAME }} answers the obvious question: <strong>why?</strong></p>
+  <p>Several times a day we collect the fastest-rising searches from Google Trends, along with the most popular videos on YouTube. For each trend we write a short, plain-English explanation of what happened, with links to the original news reports so you can read more. Where it's relevant, we add a line on why it matters for your money, your work or the tech you use.</p>
+  <h2>How it's made</h2>
+  <p>The trend data comes from Google Trends and the YouTube Data API. The explanations are drafted with the help of AI, based on the linked reporting. Search volumes are Google's own estimates, and each day's page is a snapshot: trends change by the hour.</p>
+  <h2>Who runs it</h2>
+  <p>{% if cfg.OWNER_NAME %}{{ cfg.SITE_NAME }} is run by {{ cfg.OWNER_NAME }}.{% else %}{{ cfg.SITE_NAME }} is an independent site.{% endif %} Spotted a mistake? <a href="contact.html">Tell us</a> and we'll fix it.</p>
+  <p class="meta">Nothing on this site is financial, legal or medical advice.</p>
+</div></section>
+{% endblock %}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ cfg.SITE_NAME }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ cfg.SITE_TAGLINE }}{% endblock %}">
+<link rel="alternate" type="application/rss+xml" title="{{ cfg.SITE_NAME }}" href="{{ prefix }}feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ prefix }}static/style.css">
+{% if cfg.GA_MEASUREMENT_ID %}
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ cfg.GA_MEASUREMENT_ID }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ cfg.GA_MEASUREMENT_ID }}');
+</script>
+{% endif %}
+{% if cfg.ADSENSE_CLIENT %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ cfg.ADSENSE_CLIENT }}" crossorigin="anonymous"></script>
+{% endif %}
+<meta property="og:site_name" content="{{ cfg.SITE_NAME }}">
+<meta property="og:title" content="{% block ogtitle %}{{ cfg.SITE_NAME }}{% endblock %}">
+<meta property="og:description" content="{{ cfg.SITE_TAGLINE }}">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap mast">
+    <a class="logo" href="{{ prefix }}index.html">{{ cfg.SITE_NAME }}<span class="dot">.</span></a>
+    <div class="meta">{{ cfg.SITE_TAGLINE }}</div>
+  </div>
+</header>
+{% block content %}{% endblock %}
+<footer class="band foot">
+  <div class="wrap">
+    <p class="meta">© {{ year }} {{ cfg.SITE_NAME }} · Data: Google Trends RSS, YouTube Data API, plus hand-picked X and Instagram trends. Trends change hourly, so each post is a snapshot.</p>
+    <p class="meta"><a href="{{ prefix }}about.html">About</a> · <a href="{{ prefix }}contact.html">Contact</a> · <a href="{{ prefix }}privacy.html">Privacy policy</a> · <a href="{{ prefix }}feed.xml">RSS feed</a> · <a href="{{ prefix }}index.html#archive">Archive</a></p>
+    <p class="meta">Trend explanations are written with the help of AI, based on the linked news reports. Nothing here is financial advice.</p>
+  </div>
+</footer>
+</body>
+</html>

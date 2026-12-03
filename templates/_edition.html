@@ -1,0 +1,94 @@
+{% if post.sample %}<div class="sample-banner">SAMPLE DATA for testing. Run <code>python build.py</code> (without --sample) for real trends.</div>{% endif %}
+{# One day's trends. Used on the home page and on each post page. #}
+<section class="band lead-band">
+  <div class="wrap lead">
+    <div>
+      <div class="kick">{{ post.date | nicedate }}</div>
+      <h1>{{ post.headline }}</h1>
+      {% if post.intro %}<p class="intro">{{ post.intro }}</p>{% endif %}
+    </div>
+    {% if post.google %}
+    {% set top = post.google[0].traffic_num or 1 %}
+    <div class="heat">
+      <h2>Search heat on Google</h2>
+      <div class="meta">Approximate searches, {{ cfg.COUNTRY }}</div>
+      {% for g in post.google %}
+      <div class="row{% if loop.first %} first{% endif %}"><span>{{ g.title | cap }}</span>
+        <div class="track"><div class="fill" style="width: {{ [6, (g.traffic_num / top * 100) | round | int] | max }}%"></div></div>
+        <span class="v">{{ g.traffic or '—' }}</span></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<nav class="nav"><div class="scroll">
+  <a href="#google">Google</a>{% if post.x %}<a href="#x">X</a>{% endif %}{% if post.youtube %}<a href="#youtube">YouTube</a>{% endif %}{% if post.instagram %}<a href="#instagram">Instagram</a>{% endif %}{% if post.picks %}<a href="#picks">Content picks</a>{% endif %}
+</div></nav>
+
+<section class="band" id="google"><div class="wrap">
+  <h2 class="sec">Google: top searches</h2>
+  <div class="grid">
+  {% for g in post.google %}
+    <article class="story"><div class="num">{{ loop.index }}</div><div>
+      <h3><a href="{{ g.explore_url }}">{{ g.title | cap }}</a></h3>
+      <div class="stat">{{ g.traffic }} searches{% if g.category %} · {{ g.category }}{% endif %}</div>
+      {% if g.why %}<p class="why">{{ g.why }}</p>{% endif %}
+      {% if g.money_angle %}<p class="money"><strong>Why it matters:</strong> {{ g.money_angle }}</p>{% endif %}
+      {% for n in g.news[:2] %}<p class="newsline"><a href="{{ n.url }}" rel="nofollow noopener" target="_blank">{{ n.title }}</a> <span class="src">· {{ n.source }}</span></p>{% endfor %}
+    </div></article>
+  {% else %}<p class="empty">No Google data yet. Run <code>python build.py</code>.</p>{% endfor %}
+  </div>
+</div></section>
+
+{% if post.x %}
+<section class="band" id="x"><div class="wrap">
+  <h2 class="sec">X (Twitter): top topics</h2>
+  <div class="grid">
+  {% for t in post.x %}
+    <article class="story"><div class="num">{{ loop.index }}</div><div>
+      <h3>{% if t.link %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h3>
+      {% if t.stat %}<div class="stat">{{ t.stat }}</div>{% endif %}
+      {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
+    </div></article>
+  {% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+{% if post.youtube %}
+<section class="band" id="youtube"><div class="wrap">
+  <h2 class="sec">YouTube: most popular videos</h2>
+  <div class="grid">
+  {% for v in post.youtube %}
+    <article class="story vid"><div class="num">{{ loop.index }}</div><div>
+      {% if v.thumbnail %}<a href="{{ v.url }}"><img src="{{ v.thumbnail }}" alt="" loading="lazy" width="320" height="180"></a>{% endif %}
+      <h3><a href="{{ v.url }}">{{ v.title }}</a></h3>
+      <div class="stat">{{ v.channel }} · {{ v.views | num }} views · {{ v.likes | num }} likes</div>
+    </div></article>
+  {% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+{% if post.instagram %}
+<section class="band" id="instagram"><div class="wrap">
+  <h2 class="sec">Instagram: Reels trends this week</h2>
+  <div class="grid">
+  {% for t in post.instagram %}
+    <article class="story"><div class="num">{{ loop.index }}</div><div>
+      <h3>{% if t.link %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h3>
+      {% if t.stat %}<div class="stat">{{ t.stat }}</div>{% endif %}
+      {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
+    </div></article>
+  {% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+{% if post.picks %}
+<section class="band picks-band" id="picks"><div class="wrap">
+  <h2 class="sec">Content picks for today</h2>
+  <div class="picks">{% for p in post.picks %}<div class="pick"><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div>{% endfor %}</div>
+</div></section>
+{% endif %}

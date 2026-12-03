@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Contact · {{ cfg.SITE_NAME }}{% endblock %}
+{% block description %}Contact {{ cfg.SITE_NAME }}.{% endblock %}
+{% block content %}
+<section class="band"><div class="wrap page">
+  <h1>Contact</h1>
+  <p>Corrections, questions or a trend you want explained? We read everything, and we fix mistakes quickly.</p>
+  {% if cfg.CONTACT_EMAIL %}<p>Email: <a href="mailto:{{ cfg.CONTACT_EMAIL }}">{{ cfg.CONTACT_EMAIL }}</a></p>
+  {% else %}<p class="empty">Add CONTACT_EMAIL in config.py to show your email here.</p>{% endif %}
+</div></section>
+{% endblock %}

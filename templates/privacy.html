@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Privacy policy · {{ cfg.SITE_NAME }}{% endblock %}
+{% block description %}How {{ cfg.SITE_NAME }} handles your data.{% endblock %}
+{% block content %}
+<section class="band"><div class="wrap page">
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated {{ updated | nicedate }}</p>
+  <p>This policy explains what information {{ cfg.SITE_NAME }} ("we") collects when you visit {{ cfg.SITE_URL }}, and how it's used.</p>
+  <h2>What we collect</h2>
+  <p>You don't need an account to read this site, and we don't sell personal information. If you email us, we use your address only to reply.</p>
+  <h2>Analytics</h2>
+  <p>We use Google Analytics to see which pages people read. It uses cookies and collects data such as pages viewed, approximate location, device and browser. You can block it with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>.</p>
+  <h2>Advertising</h2>
+  {% if cfg.ADSENSE_CLIENT %}
+  <p>We use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. Google's use of advertising cookies lets it and its partners serve ads to you based on your visits to this site and/or other sites on the internet. You can opt out of personalised advertising at <a href="https://adssettings.google.com">Google Ads Settings</a>. Learn more at <a href="https://policies.google.com/technologies/ads">how Google uses cookies in advertising</a>.</p>
+  {% else %}
+  <p>We may show ads from Google AdSense in future. We'll update this policy before we do.</p>
+  {% endif %}
+  <h2>Links and images from other sites</h2>
+  <p>We link to news sites and YouTube, and show YouTube thumbnails. Those sites have their own privacy policies.</p>
+  <h2>Cookies</h2>
+  <p>You can delete or block cookies in your browser settings.</p>
+  <h2>Children</h2>
+  <p>This site isn't directed at children under 13, and we don't knowingly collect their information.</p>
+  <h2>Changes and contact</h2>
+  <p>We'll post any changes on this page. Questions? {% if cfg.CONTACT_EMAIL %}Email <a href="mailto:{{ cfg.CONTACT_EMAIL }}">{{ cfg.CONTACT_EMAIL }}</a>.{% else %}Use our <a href="contact.html">contact page</a>.{% endif %}</p>
+</div></section>
+{% endblock %}

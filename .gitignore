@@ -1,0 +1,6 @@
+# Keep your secrets and generated files out of GitHub
+config_local.py
+.venv/
+__pycache__/
+site/
+_backup_before_ai/
