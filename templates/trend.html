@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% from "_cards.html" import card %}
-{% set name = trend.title | cap %}
+{% from "_cards.html" import row %}
+{% set name = trend.name %}
 {% set url = cfg.SITE_URL.rstrip('/') ~ '/' ~ trend.page %}
 {% block title %}Why is "{{ name }}" trending? · {{ cfg.SITE_NAME }}{% endblock %}
 {% block description %}{{ trend.why or ('Why ' ~ name ~ ' is trending on Google on ' ~ (post.date | nicedate) ~ '.') }}{% endblock %}
@@ -23,7 +23,7 @@
 {% block content %}
 <section class="band"><div class="wrap story-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Today</a> › <a href="../posts/{{ post.date }}.html">{{ post.date | nicedate }}</a>{% if trend.category %} › <a href="../topics/{{ trend.category | slug }}.html">{{ trend.category }}</a>{% endif %}</nav>
-  <div class="tc-head cat-{{ trend.cat_slug }}"><span class="tc-ico">{{ icon(trend.icon, 26) }}</span>{% if trend.subtopic %}<span class="chip">{{ trend.subtopic }}</span>{% endif %}</div>
+  {% if trend.subtopic %}<span class="label">{{ trend.subtopic }}</span>{% endif %}
   <div class="kick">{{ trend.traffic }} Google searches{% if trend.category %} · {{ trend.category }}{% endif %} · {{ post.date | nicedate }}</div>
   <h1>Why is "{{ name }}" trending?</h1>
   {% if trend.why %}<p class="lede">{{ trend.why }}</p>{% else %}<p class="lede">Search interest in "{{ name }}" jumped on {{ post.date | nicedate }}. The latest reporting is linked below.</p>{% endif %}
@@ -59,11 +59,10 @@
 </div></section>
 
 {% if others %}
-<section class="band picks-band"><div class="wrap">
-  <h2 class="sec">Also trending on {{ post.date | nicedate }}</h2>
-  {% set top = (post.google | map(attribute="traffic_num") | max) or 1 %}
-  <div class="tgrid">{% for o in others %}{{ card(o, post.date, prefix, "small", 1, o.traffic_num, top) }}{% endfor %}</div>
-  <p><a href="../posts/{{ post.date }}.html">See the full {{ post.date | nicedate }} roundup →</a></p>
+<section class="band"><div class="wrap story-page">
+  <h2 class="sec" style="font-size:26px;border-bottom:1px solid var(--ink);padding-bottom:10px">Also trending on {{ post.date | nicedate }}</h2>
+  <ul class="list">{% for o in others %}{{ row(o, post.date, prefix) }}{% endfor %}</ul>
+  <p style="margin-top:16px"><a href="../posts/{{ post.date }}.html">See the full {{ post.date | nicedate }} roundup →</a></p>
 </div></section>
 {% endif %}
 {% endblock %}

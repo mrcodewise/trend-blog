@@ -1,15 +1,13 @@
-{# Reusable trend card. size = "big" or "small" #}
-{% macro card(t, date, prefix, size="small", days=1, best=0, top=1) -%}
-<a class="tcard {{ size }} cat-{{ t.cat_slug }}" href="{{ prefix }}{{ t.page }}" data-sub="{{ t.subtopic or '' }}">
-  <div class="tc-head">
-    <span class="tc-ico">{{ icon(t.icon, 22 if size == 'small' else 28) }}</span>
-    <span class="tc-tags">{% if t.subtopic %}<span class="chip">{{ t.subtopic }}</span>{% endif %}{% if days > 1 %}<span class="chip hot">Trended {{ days }} days</span>{% endif %}</span>
-  </div>
-  <h3>{{ t.title | cap }}</h3>
-  {% if t.why %}<p>{{ t.why | truncate(230 if size == 'big' else 130) }}</p>{% endif %}
-  <div class="tc-foot">
-    <span>{{ date | shortdate }}</span>
-    <span class="tc-vol"><span class="tc-bar"><span style="width: {{ [8, ((best or t.traffic_num or 0) / (top or 1) * 100) | round | int] | max }}%"></span></span>{{ t.traffic }} searches</span>
-  </div>
-</a>
+{# Plain story blocks, newspaper style. #}
+{% macro label(t) -%}<span class="label">{{ t.subtopic or t.category or "Trending" }}</span>{%- endmacro %}
+
+{% macro meta(t, date, days=1) -%}
+<span class="small">{{ t.traffic }} searches · {{ date | shortdate }}{% if days > 1 %} · trended {{ days }} days{% endif %}</span>
+{%- endmacro %}
+
+{% macro row(t, date, prefix, days=1) -%}
+<li data-sub="{{ t.subtopic or '' }}"><a href="{{ prefix }}{{ t.page }}">
+  <span class="when">{{ date | shortdate }}</span>
+  <span>{{ label(t) }}<h3>{{ t.name }}</h3>{% if t.why %}<p>{{ t.why | truncate(170) }}</p>{% endif %}<span class="small">{{ t.traffic }} searches{% if days > 1 %} · trended {{ days }} days{% endif %}</span></span>
+</a></li>
 {%- endmacro %}

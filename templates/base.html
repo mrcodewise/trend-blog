@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ prefix }}static/style.css">
+<link rel="stylesheet" href="{{ prefix }}static/style.css?v={{ build_id }}">
 {% if cfg.GA_MEASUREMENT_ID %}
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ cfg.GA_MEASUREMENT_ID }}"></script>
@@ -38,7 +38,7 @@
   </div>
   <nav class="wrap sitenav" aria-label="Sections">
     <a href="{{ prefix }}index.html"{% if active == 'today' %} class="on" aria-current="page"{% endif %}>Today</a>
-    {% for t in topics %}<a href="{{ prefix }}topics/{{ t.slug }}.html" class="cat-{{ t.slug }}{% if active == t.slug %} on{% endif %}"{% if active == t.slug %} aria-current="page"{% endif %}>{{ icon(t.icon, 16) }}{{ t.name }}</a>{% endfor %}
+    {% for t in topics %}<a href="{{ prefix }}topics/{{ t.slug }}.html" {% if active == t.slug %} class="on" aria-current="page"{% endif %}>{{ t.name }}</a>{% endfor %}
     <a href="{{ prefix }}index.html#archive">Archive</a>
     <a href="{{ prefix }}about.html"{% if active == 'about' %} class="on" aria-current="page"{% endif %}>About</a>
   </nav>

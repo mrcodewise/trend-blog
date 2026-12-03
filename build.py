@@ -32,7 +32,6 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 import ai_writer
 import config
 import fetchers
-import icons
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data" / "posts"
@@ -186,9 +185,8 @@ def build_site():
         for g in p.get("google", []):
             g.update(notes.get(ai_writer.key(g["title"]), {}))
             g["page"] = f"trends/{p['date']}-{slugify(g['title'])}.html"
-            if g.get("icon") not in icons.ICON_NAMES:
-                g["icon"] = icons.guess_icon(g["title"], g.get("category"), g.get("why", ""))
             g["cat_slug"] = slugify(g.get("category") or "other")
+            g["name"] = g.get("display") or (g["title"][:1].upper() + g["title"][1:])
         if not p.get("headline"):
             g = p.get("google") or []
             p["headline"] = p.get("ai_headline") or (
@@ -206,7 +204,6 @@ def build_site():
     env.filters["num"] = fmt_num
     env.filters["nicedate"] = nice_date
     env.filters["cap"] = lambda s: (s[:1].upper() + s[1:]) if s else s
-    env.globals["icon"] = icons.icon  # available inside macros too
     env.filters["slug"] = slugify
     env.filters["shortdate"] = lambda d: dt.date.fromisoformat(d).strftime("%b ") + str(dt.date.fromisoformat(d).day)
     env.filters["zip_faq"] = lambda _qs, faq: [
@@ -226,10 +223,10 @@ def build_site():
                 group[k]["best"] = max(group[k]["best"], g.get("traffic_num", 0))
             else:
                 group[k] = {"trend": g, "date": p["date"], "days": [p["date"]], "best": g.get("traffic_num", 0)}
-    topic_list = [{"name": c, "slug": slugify(c), "count": len(topics[c]), "icon": icons.CATEGORY_ICON.get(c, "trend"),
-                   "blurb": TOPIC_BLURBS.get(c, "")}
+    topic_list = [{"name": c, "slug": slugify(c), "count": len(topics[c]), "blurb": TOPIC_BLURBS.get(c, "")}
                   for c in TOPIC_ORDER + sorted(set(topics) - set(TOPIC_ORDER)) if c in topics]
-    common = {"cfg": config, "year": dt.date.today().year, "updated": posts[0]["date"], "topics": topic_list}
+    common = {"cfg": config, "year": dt.date.today().year, "updated": posts[0]["date"], "topics": topic_list,
+              "build_id": dt.datetime.now().strftime("%Y%m%d%H%M")}
 
     if SITE.exists():
         shutil.rmtree(SITE)

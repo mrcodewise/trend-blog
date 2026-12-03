@@ -13,7 +13,7 @@
       <h2>Search heat on Google</h2>
       <div class="meta">Approximate searches, {{ cfg.COUNTRY }}</div>
       {% for g in post.google %}
-      <div class="row{% if loop.first %} first{% endif %}"><a href="{{ prefix }}{{ g.page }}">{{ g.title | cap }}</a>
+      <div class="row{% if loop.first %} first{% endif %}"><a href="{{ prefix }}{{ g.page }}">{{ g.name }}</a>
         <div class="track"><div class="fill" style="width: {{ [6, (g.traffic_num / top * 100) | round | int] | max }}%"></div></div>
         <span class="v">{{ g.traffic or '—' }}</span></div>
       {% endfor %}
@@ -30,10 +30,10 @@
   <h2 class="sec">Why it's trending</h2>
   <div class="grid">
   {% for g in post.google %}
-    <article class="story cat-{{ g.cat_slug }}"><div class="num">{{ loop.index }}</div><div>
-      <div class="tc-head"><span class="tc-ico">{{ icon(g.icon, 20) }}</span>{% if g.subtopic %}<span class="chip">{{ g.subtopic }}</span>{% endif %}</div>
-      <h3><a href="{{ prefix }}{{ g.page }}">{{ g.title | cap }}</a></h3>
-      <div class="stat">{{ g.traffic }} searches{% if g.category %} · {{ g.category }}{% endif %}</div>
+    <article class="story"><div class="num">{{ loop.index }}</div><div>
+      {% if g.subtopic or g.category %}<span class="label">{{ g.subtopic or g.category }}</span>{% endif %}
+      <h3><a href="{{ prefix }}{{ g.page }}">{{ g.name }}</a></h3>
+      <div class="stat">{{ g.traffic }} searches</div>
       {% if g.why %}<p class="why">{{ g.why }}</p>{% endif %}
       {% if g.money_angle %}<p class="money"><strong>Why it matters:</strong> {{ g.money_angle }}</p>{% endif %}
       <p class="readmore"><a href="{{ prefix }}{{ g.page }}">{% if g.article %}Read the full story{% else %}More on this trend{% endif %} →</a></p>
