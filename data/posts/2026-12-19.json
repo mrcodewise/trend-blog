@@ -1,7 +1,69 @@
 {
   "date": "2026-12-19",
-  "updated_at": "1:30 PM ET",
+  "updated_at": "5:12 PM ET",
   "google_pool": [
+    {
+      "title": "weather forecast snow storm",
+      "traffic": "10000+",
+      "started": "Sat, 19 Dec 2026 13:40:00 -0800",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRg2B5wy8Y83h9NHbAZo8p1YAt4pWSEaEvPi_iz91z29HtovRJ5MIIXwNMnqu8",
+      "news": [
+        {
+          "title": "Powerful Christmas week storm threatens holiday travel for millions with snow, severe storms and flooding",
+          "snippet": "",
+          "url": "https://www.foxweather.com/weather-news/powerful-christmas-week-storm-threatens-travel-across-35-states",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRg2B5wy8Y83h9NHbAZo8p1YAt4pWSEaEvPi_iz91z29HtovRJ5MIIXwNMnqu8",
+          "source": "FOX Weather"
+        },
+        {
+          "title": "Rain, wind and snow may threaten Christmas travel as storms develop",
+          "snippet": "",
+          "url": "https://www.usatoday.com/story/news/weather/2026/12/19/christmas-travel-storm-forecast/93310769007/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTOkd1p0qXEHfKrzqa3N2nOm8Y8m21Fy-YdPFDEk7azRtqCVKhNq23Bq7cPEbE",
+          "source": "USA Today"
+        },
+        {
+          "title": "A coming storm system could impact preholiday travel: See a day-by-day forecast",
+          "snippet": "",
+          "url": "https://www.washingtonpost.com/weather/2026/12/19/where-coming-storm-system-could-impact-preholiday-travel/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSwpR3jlqo8WBo-jbkLYsWaKD9gD0zadUAjuaBlvBvrt6eoqpQgvUYbXAL5-x0",
+          "source": "The Washington Post"
+        }
+      ],
+      "traffic_num": 10000,
+      "explore_url": "https://trends.google.com/trends/explore?q=weather+forecast+snow+storm&geo=US"
+    },
+    {
+      "title": "ferris state football",
+      "traffic": "10000+",
+      "started": "Sat, 19 Dec 2026 13:30:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRiSBB5MCI9CO-uJkErlKsg_RDg2MJEh1S4RFcAE4K4KeqxbqFyo6HV9BmylsM",
+      "news": [
+        {
+          "title": "DII football championship: Live updates, score for Ferris State-Harding",
+          "snippet": "",
+          "url": "https://www.ncaa.com/live-updates/football/d2/dii-football-championship-live-updates-score-ferris-state-harding",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRiSBB5MCI9CO-uJkErlKsg_RDg2MJEh1S4RFcAE4K4KeqxbqFyo6HV9BmylsM",
+          "source": "NCAA.com"
+        },
+        {
+          "title": "Live updates from 2026 D-II national title game between Ferris State and Harding",
+          "snippet": "",
+          "url": "https://www.mlive.com/highschoolsports/2026/12/live-updates-from-2026-d-ii-national-title-game-between-ferris-state-and-harding.html",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ2iSNQhTRrHFxqJ0K9J1CW7blbAFJfPaeH-vLcPg7eqklkAvnjaeff7X7SRyI",
+          "source": "MLive.com"
+        },
+        {
+          "title": "Detroit Cass Tech alum front and center as Ferris State goes for fifth title",
+          "snippet": "",
+          "url": "https://www.detroitnews.com/story/sports/college/2026/12/18/ferris-state-detroit-jarvis-windom-division-2-national-championship-game-harding/93291019007/",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQWMMWzCi-ADFrKjyG4zE0oYQU6ThaTDbO7bBR7UAwiHKFXvbJTUVC7Jfk3bZc",
+          "source": "The Detroit News"
+        }
+      ],
+      "traffic_num": 10000,
+      "explore_url": "https://trends.google.com/trends/explore?q=ferris+state+football&geo=US"
+    },
     {
       "title": "nvidia investment returns by 2027",
       "traffic": "2000+",
@@ -94,6 +156,99 @@
       ],
       "traffic_num": 2000,
       "explore_url": "https://trends.google.com/trends/explore?q=flames+vs+panthers&geo=US"
+    },
+    {
+      "title": "winter storm",
+      "traffic": "2000+",
+      "started": "Sat, 19 Dec 2026 13:50:00 -0800",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTOdEfFMb4q79bpZyXri7s1cfnNv-nI8dxrwWFM5mX-ryh9sjKnvRFPZ1hWv10",
+      "news": [
+        {
+          "title": "Heavy rain, snow to hit Pacific Northwest this weekend",
+          "snippet": "",
+          "url": "https://weather.com/2026/12/19/storms/winter/heavy-rain-snow-pacific-northwest-washington-oregon-winter-storm-arabella",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTOdEfFMb4q79bpZyXri7s1cfnNv-nI8dxrwWFM5mX-ryh9sjKnvRFPZ1hWv10",
+          "source": "The Weather Channel"
+        },
+        {
+          "title": "Atmospheric river to drench western Oregon this weekend",
+          "snippet": "",
+          "url": "https://www.oregonlive.com/weather/2026/12/atmospheric-river-will-bring-weekend-of-relentless-rain.html",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQz-2kOU5R-VSnOFrIOok0jSOSsOvJeoAaC9MHlE3tNOtIg3lSBuns_Nd11ysg",
+          "source": "OregonLive.com"
+        },
+        {
+          "title": "Winter Storm Warning for Cascades issued as storm takes aim at Oregon: What to know",
+          "snippet": "",
+          "url": "https://www.koin.com/weather/winter-storm-warning-for-cascades-issued-as-storm-takes-aim-at-oregon-what-to-know-12182026/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcR885rWJdpMT5A_auCQGHhgZdl94_u7sM8Qk8ZyrKpG6KgiP_v0ISbZdROgTMg",
+          "source": "KOIN.com"
+        }
+      ],
+      "traffic_num": 2000,
+      "explore_url": "https://trends.google.com/trends/explore?q=winter+storm&geo=US"
+    },
+    {
+      "title": "maddux madsen injury",
+      "traffic": "2000+",
+      "started": "Sat, 19 Dec 2026 13:40:00 -0800",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSs17XDpahv6CQJj9H33h6tKBVsXquaNGC-neHyZr4RGn779ZslkOReaI3M4Ag",
+      "news": [
+        {
+          "title": "Maddux Madsen injury updates: Boise State QB heads to tent in CFP with apparent head injury",
+          "snippet": "",
+          "url": "https://www.usatoday.com/story/sports/ncaaf/pac12/2026/12/19/maddux-madsen-injury-latest-updates-head-boise-state-qb-concussion-cfp/93312744007/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSs17XDpahv6CQJj9H33h6tKBVsXquaNGC-neHyZr4RGn779ZslkOReaI3M4Ag",
+          "source": "USA Today"
+        },
+        {
+          "title": "College Football Playoff: Boise State QB Maddux Madsen leaves matchup vs. Texas after apparent head injury",
+          "snippet": "",
+          "url": "https://sports.yahoo.com/college-football/breaking-news/article/college-football-playoff-boise-state-qb-maddux-madsen-leaves-matchup-vs-texas-after-apparent-head-injury-214916350.html",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxpRfUjJ66CzH8arY50aW6ZMzQyOu5Q2FkxTOGb33CuiTE9q9wufYnB1pGxOo",
+          "source": "Yahoo Sports"
+        },
+        {
+          "title": "Boise State quarterback Maddux Madsen exits CFP game against Texas due to injury",
+          "snippet": "",
+          "url": "https://www.si.com/college/boise-state/football/boise-state-quarterback-maddux-madsen-exits-cfp-game-against-texas-due-to-injury",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQDDBpY3Tcqw9-a5aJnZImNnJHaJftBmFf05scuJbsBw76r9-cAT6CJjcpIyec",
+          "source": "Sports Illustrated"
+        }
+      ],
+      "traffic_num": 2000,
+      "explore_url": "https://trends.google.com/trends/explore?q=maddux+madsen+injury&geo=US"
+    },
+    {
+      "title": "archie manning",
+      "traffic": "2000+",
+      "started": "Sat, 19 Dec 2026 13:40:00 -0800",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQhlc19E_GS_FCfolzcv4woFAKt4y8Qs-SWWSQvdFROgs0DUd0oFE9gt-zvQ",
+      "news": [
+        {
+          "title": "Scouts split on Arch Manning as first-round NFL draft pick if he leaves Texas",
+          "snippet": "",
+          "url": "https://www.espn.com/college-football/story/_/id/50827420/scouts-split-arch-manning-first-round-nfl-draft-pick",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQhlc19E_GS_FCfolzcv4woFAKt4y8Qs-SWWSQvdFROgs0DUd0oFE9gt-zvQ",
+          "source": "ESPN"
+        },
+        {
+          "title": "Arch Manning injury update: Is Texas QB playing vs Boise State in CFP?",
+          "snippet": "",
+          "url": "https://www.usatoday.com/story/sports/ncaaf/sec/2026/12/19/arch-manning-injury-update-shoulder-cfp-first-round-boise-state-status/93285169007/",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQHbBx3huRMpD9E78sP41NSNgeROsgainuhqofj41xg6BF0q7Z0U1vtroPJrq0",
+          "source": "USA Today"
+        },
+        {
+          "title": "Arch Manning Graduation News Emerges Before College Football Playoff",
+          "snippet": "",
+          "url": "https://sports.yahoo.com/college-football/articles/arch-manning-graduation-news-emerges-025315639.html",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQtHhiJ1j24F1w9Pv7yWQ8nnN87lbxbi24zjOx4HnJ_bTCpKcN4klDOHUk2kkk",
+          "source": "Yahoo Sports"
+        }
+      ],
+      "traffic_num": 2000,
+      "explore_url": "https://trends.google.com/trends/explore?q=archie+manning&geo=US"
     },
     {
       "title": "montana tech football",
@@ -311,6 +466,68 @@
       ],
       "traffic_num": 500,
       "explore_url": "https://trends.google.com/trends/explore?q=wsl&geo=US"
+    },
+    {
+      "title": "rasheem biles",
+      "traffic": "500+",
+      "started": "Sat, 19 Dec 2026 13:40:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSiTJOWAEknH170plWvv31lS2nockJLsujx6n27Mux5o2VV0plUB4c81JO6li8",
+      "news": [
+        {
+          "title": "Texas' Colin Simmons and Rasheem Biles named Unanimous All-Americans",
+          "snippet": "",
+          "url": "https://www.on3.com/teams/texas-longhorns/news/texas-colin-simmons-rasheem-biles-named-unanimous-all-americans-2026/",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSiTJOWAEknH170plWvv31lS2nockJLsujx6n27Mux5o2VV0plUB4c81JO6li8",
+          "source": "On3"
+        },
+        {
+          "title": "Horns247 Roundtable: Naming our players of the year for the Texas Longhorns",
+          "snippet": "",
+          "url": "https://247sports.com/college/texas/longformarticle/horns247-roundtable-naming-our-players-of-the-year-for-the-texas-longhorns-294366630/",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU9PjFCQxwAGXTOJr8h5M_GC_8Bax1Uage81spOIP97OnFGUITEsl4wP_eZDQ",
+          "source": "247Sports"
+        },
+        {
+          "title": "Longhorns Daily News: Texas lands three Walter Camp first-team All-Americans for first time since 2009",
+          "snippet": "",
+          "url": "https://www.burntorangenation.com/texas-longhorns-football/108911/texas-longhorns-walter-camp-all-americans",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQDZV7E_mZC27Lutv0_0SH90DLpifHAjbe23EGbr_NIjMJIUFPqM0yx-nOCiA4",
+          "source": "Burnt Orange Nation"
+        }
+      ],
+      "traffic_num": 500,
+      "explore_url": "https://trends.google.com/trends/explore?q=rasheem+biles&geo=US"
+    },
+    {
+      "title": "high school football goal line brawl",
+      "traffic": "500+",
+      "started": "Sat, 19 Dec 2026 13:40:00 -0800",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKN6POl9Z3LW1SMO_zuv8YFb_AZH9SIPmz0HTgKj2cjJDkoHxfHywhMv1qMn8",
+      "news": [
+        {
+          "title": "Georgia high school football state championship ends in chaos after goal line stand and massive brawl | OutKick",
+          "snippet": "",
+          "url": "https://www.foxnews.com/outkick-sports/georgia-high-school-football-state-championship-ends-chaos-goal-line-stand-massive-brawl",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKN6POl9Z3LW1SMO_zuv8YFb_AZH9SIPmz0HTgKj2cjJDkoHxfHywhMv1qMn8",
+          "source": "Fox News"
+        },
+        {
+          "title": "Class A: Johnson County 14, Bowdon 13",
+          "snippet": "",
+          "url": "https://www.gpb.org/blogs/gpb-sports-blog/2026/12/15/class-johnson-county-14-bowdon-13",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwz8g7X_Lh9_eWAoHYnp89BO2rsvNP8OSK5l99ummrOthaM28D-cip0CjKhS0",
+          "source": "Georgia Public Broadcasting"
+        },
+        {
+          "title": "Johnson County RB breaks Herschel Walker's school record in state title win",
+          "snippet": "",
+          "url": "https://www.ajc.com/sports/2026/12/johnson-county-rb-breaks-herschel-walker-record/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTCNLIm8UefBVO7U7ugc8O9I5IMFV78wyyEGlbdljUuzH-0-o5QiEuQxnvaEB0",
+          "source": "The Atlanta Journal-Constitution"
+        }
+      ],
+      "traffic_num": 500,
+      "explore_url": "https://trends.google.com/trends/explore?q=high+school+football+goal+line+brawl&geo=US"
     },
     {
       "title": "jjk season 4 release date",
@@ -771,6 +988,99 @@
       "explore_url": "https://trends.google.com/trends/explore?q=ferris+state+football+game+today&geo=US"
     },
     {
+      "title": "the motley fool",
+      "traffic": "200+",
+      "started": "Sat, 19 Dec 2026 13:50:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQxXbrs5lSDAtvEMAFe2aVFFYde_FDaES_BeExfI9oCdbfnTPHWg5v6TwxwCQs",
+      "news": [
+        {
+          "title": "Jabil Stock Is Today’s Best in S&P 500 as It Expects AI Revenue to Grow 92%",
+          "snippet": "",
+          "url": "https://www.barrons.com/articles/jabil-earnings-stock-price-ai-f48a9ea5",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQxXbrs5lSDAtvEMAFe2aVFFYde_FDaES_BeExfI9oCdbfnTPHWg5v6TwxwCQs",
+          "source": "Barron's"
+        },
+        {
+          "title": "Jabil (JBL) Q1 2027 Earnings Call Transcript",
+          "snippet": "",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/12/16/jabil-jbl-q1-2027-earnings-call-transcript/",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcS8_YfW_dqQupFpj5da6UhD03h2wnmu7FnYCZZKojDMb7WGfwQaVXFu5adZ1hA",
+          "source": "The Motley Fool"
+        },
+        {
+          "title": "Super Micro Soars 7%, Dell Up 5% as Jabil Sees AI Revenue “Up an Impressive 92%”",
+          "snippet": "",
+          "url": "https://www.tikr.com/blog/super-micro-soars-7-dell-up-5-as-jabil-sees-ai-revenue-up-an-impressive-92",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmartT1ulHzuaeIoJC-kz8XdhRgI4h5CklQILqT4ABH7gFzXC4e2VY-dEFuxY",
+          "source": "TIKR.com"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=the+motley+fool&geo=US"
+    },
+    {
+      "title": "zach ertz",
+      "traffic": "200+",
+      "started": "Sat, 19 Dec 2026 13:40:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTvu7nQ-xnVZj8fRk2g0nNiN6qZ7hYIGN8yDAMDwRLbMYHXkWf1R3YoRHSicKI",
+      "news": [
+        {
+          "title": "As Zach Ertz approaches record, he shares reverence for Harold Carmichael",
+          "snippet": "",
+          "url": "https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/zach-ertz-approaches-receptions-record-reverence-harold-carmichael/775113/",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTvu7nQ-xnVZj8fRk2g0nNiN6qZ7hYIGN8yDAMDwRLbMYHXkWf1R3YoRHSicKI",
+          "source": "NBC Sports Philadelphia"
+        },
+        {
+          "title": "Zach Ertz is nearing an Eagles record that almost got away. But it’s his teammates who have given his 2026 meaning.",
+          "snippet": "",
+          "url": "https://www.inquirer.com/eagles/zach-ertz-receptions-record-nfl-week-15-seahawks-20261218.html",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRNcmofEpA1qsNWVrppvqOP57OT89HKq3iuGG_S0CAJ5-num7vFm9ROWAaDRl4",
+          "source": "Inquirer.com"
+        },
+        {
+          "title": "Eagles News: Zach Ertz talks about Harold Carmichael’s greatness",
+          "snippet": "",
+          "url": "https://www.bleedinggreennation.com/news/194141/eagles-news-zach-ertz-talks-about-harold-carmichaels-greatness",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpauySRNtWRy24Aus0IP-qZ98gMCGOvoTzJCcHktIsD7e_Td0doFabQpCTl88",
+          "source": "Bleeding Green Nation"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=zach+ertz&geo=US"
+    },
+    {
+      "title": "nebraska volleyball 2027 roster",
+      "traffic": "200+",
+      "started": "Sat, 19 Dec 2026 13:40:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR_lEn3j3orpPV_VA4krRfPpvPT9e4WYSZJr4dn5_hjofhlYQTCWpq_topOLDQ",
+      "news": [
+        {
+          "title": "Nebraska volleyball's updated 2027 roster chart by position",
+          "snippet": "",
+          "url": "https://omaha.com/sports/huskers/volleyball/article_9a5d4921-88c4-49db-8a82-ad701a7aec90.html",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR_lEn3j3orpPV_VA4krRfPpvPT9e4WYSZJr4dn5_hjofhlYQTCWpq_topOLDQ",
+          "source": "Omaha World-Herald"
+        },
+        {
+          "title": "Nebraska volleyball's updated 2027 roster chart by position",
+          "snippet": "",
+          "url": "https://wahoo-ashland-waverly.com/sports/huskers/volleyball/article_0e68a1f0-32ed-5182-9cdb-6bd17c47633e.html",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcT3iFhTHBDwe0AvQe-o-Eq8_OpJWsUnxQCr-ju4lGGdZf-xP59QSjOdugOGsis",
+          "source": "Wahoo Newspaper"
+        },
+        {
+          "title": "Nebraska volleyball's updated 2027 roster chart by position",
+          "snippet": "",
+          "url": "https://journalstar.com/sports/huskers/volleyball/article_711633b0-1e20-59af-aa03-5253aae95791.html",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTgwlXIAoDlZJONGho-QrtLNqpKcwK2WWvZuBWh3OEco5aN93NArg9HUFqYEAE",
+          "source": "JournalStar.com"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=nebraska+volleyball+2027+roster&geo=US"
+    },
+    {
       "title": "mardi gras 2027",
       "traffic": "100+",
       "started": "Fri, 18 Dec 2026 23:40:00 -0800",
@@ -928,6 +1238,68 @@
   ],
   "google": [
     {
+      "title": "weather forecast snow storm",
+      "traffic": "10000+",
+      "started": "Sat, 19 Dec 2026 13:40:00 -0800",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRg2B5wy8Y83h9NHbAZo8p1YAt4pWSEaEvPi_iz91z29HtovRJ5MIIXwNMnqu8",
+      "news": [
+        {
+          "title": "Powerful Christmas week storm threatens holiday travel for millions with snow, severe storms and flooding",
+          "snippet": "",
+          "url": "https://www.foxweather.com/weather-news/powerful-christmas-week-storm-threatens-travel-across-35-states",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRg2B5wy8Y83h9NHbAZo8p1YAt4pWSEaEvPi_iz91z29HtovRJ5MIIXwNMnqu8",
+          "source": "FOX Weather"
+        },
+        {
+          "title": "Rain, wind and snow may threaten Christmas travel as storms develop",
+          "snippet": "",
+          "url": "https://www.usatoday.com/story/news/weather/2026/12/19/christmas-travel-storm-forecast/93310769007/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTOkd1p0qXEHfKrzqa3N2nOm8Y8m21Fy-YdPFDEk7azRtqCVKhNq23Bq7cPEbE",
+          "source": "USA Today"
+        },
+        {
+          "title": "A coming storm system could impact preholiday travel: See a day-by-day forecast",
+          "snippet": "",
+          "url": "https://www.washingtonpost.com/weather/2026/12/19/where-coming-storm-system-could-impact-preholiday-travel/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSwpR3jlqo8WBo-jbkLYsWaKD9gD0zadUAjuaBlvBvrt6eoqpQgvUYbXAL5-x0",
+          "source": "The Washington Post"
+        }
+      ],
+      "traffic_num": 10000,
+      "explore_url": "https://trends.google.com/trends/explore?q=weather+forecast+snow+storm&geo=US"
+    },
+    {
+      "title": "ferris state football",
+      "traffic": "10000+",
+      "started": "Sat, 19 Dec 2026 13:30:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRiSBB5MCI9CO-uJkErlKsg_RDg2MJEh1S4RFcAE4K4KeqxbqFyo6HV9BmylsM",
+      "news": [
+        {
+          "title": "DII football championship: Live updates, score for Ferris State-Harding",
+          "snippet": "",
+          "url": "https://www.ncaa.com/live-updates/football/d2/dii-football-championship-live-updates-score-ferris-state-harding",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRiSBB5MCI9CO-uJkErlKsg_RDg2MJEh1S4RFcAE4K4KeqxbqFyo6HV9BmylsM",
+          "source": "NCAA.com"
+        },
+        {
+          "title": "Live updates from 2026 D-II national title game between Ferris State and Harding",
+          "snippet": "",
+          "url": "https://www.mlive.com/highschoolsports/2026/12/live-updates-from-2026-d-ii-national-title-game-between-ferris-state-and-harding.html",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ2iSNQhTRrHFxqJ0K9J1CW7blbAFJfPaeH-vLcPg7eqklkAvnjaeff7X7SRyI",
+          "source": "MLive.com"
+        },
+        {
+          "title": "Detroit Cass Tech alum front and center as Ferris State goes for fifth title",
+          "snippet": "",
+          "url": "https://www.detroitnews.com/story/sports/college/2026/12/18/ferris-state-detroit-jarvis-windom-division-2-national-championship-game-harding/93291019007/",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQWMMWzCi-ADFrKjyG4zE0oYQU6ThaTDbO7bBR7UAwiHKFXvbJTUVC7Jfk3bZc",
+          "source": "The Detroit News"
+        }
+      ],
+      "traffic_num": 10000,
+      "explore_url": "https://trends.google.com/trends/explore?q=ferris+state+football&geo=US"
+    },
+    {
       "title": "nvidia investment returns by 2027",
       "traffic": "2000+",
       "started": "Sat, 19 Dec 2026 05:30:00 -0800",
@@ -1019,68 +1391,6 @@
       ],
       "traffic_num": 2000,
       "explore_url": "https://trends.google.com/trends/explore?q=flames+vs+panthers&geo=US"
-    },
-    {
-      "title": "montana tech football",
-      "traffic": "1000+",
-      "started": "Sat, 19 Dec 2026 09:50:00 -0800",
-      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQH3GdmjqrTAUcdDT-VRYXJEq1WC8_VB0wI3PiZB40P556xNhlt_rS_t6YviMw",
-      "news": [
-        {
-          "title": "Know Before You Go: 2026 NAIA Football National Championship Game in Fort Worth",
-          "snippet": "",
-          "url": "https://www.naia.org/news/football/know-before-you-go-2026-naia-football-national-championship-game-in-fort-worth/",
-          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQH3GdmjqrTAUcdDT-VRYXJEq1WC8_VB0wI3PiZB40P556xNhlt_rS_t6YviMw",
-          "source": "NAIA"
-        },
-        {
-          "title": "Indiana Wesleyan, Montana Tech enter title game with 3 players each on AP NAIA All-America 1st team",
-          "snippet": "",
-          "url": "https://apnews.com/article/naia-allamerica-team-5df58101ad90707949efbb7cec8ea48e",
-          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQOi3FOuG-7Ui6C_ojxq9nLuR8Z4ESZ37WRAYcdNeAI0ikd3UJ573-7XpL2e0o",
-          "source": "AP News"
-        },
-        {
-          "title": "How to watch the Montana State and Montana Tech football games on Saturday, Dec. 19",
-          "snippet": "",
-          "url": "https://www.kpax.com/college/how-to-watch-the-montana-state-and-montana-tech-football-games-on-saturday-dec-19",
-          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjUYEWBuT236eM3I9pDFm504CrMJZI-qbb0wuDmp7_rhjQfXAzhZ0x2OBN80w",
-          "source": "KPAX News"
-        }
-      ],
-      "traffic_num": 1000,
-      "explore_url": "https://trends.google.com/trends/explore?q=montana+tech+football&geo=US"
-    },
-    {
-      "title": "taylor sheridan new streaming show",
-      "traffic": "1000+",
-      "started": "Sat, 19 Dec 2026 09:40:00 -0800",
-      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoi9yapRwQmDeX4Vr_6dlwUbxLN-_-xpHWydEZ0Qea707u_DOQSYtj3Y77hsg",
-      "news": [
-        {
-          "title": "He’s One of the Biggest Names in TV. His Shows Are a Hit With One Demographic in Particular. I Think I Know Why.",
-          "snippet": "",
-          "url": "https://slate.com/culture/2026/12/tulsa-king-frisco-yellowstone-landman-1923-taylor-sheridan-tv-shows.html",
-          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoi9yapRwQmDeX4Vr_6dlwUbxLN-_-xpHWydEZ0Qea707u_DOQSYtj3Y77hsg",
-          "source": "Slate"
-        },
-        {
-          "title": "‘Frisco King’ Review: Samuel L. Jackson Comes to Texas",
-          "snippet": "",
-          "url": "https://www.wsj.com/arts-culture/television/frisco-king-review-samuel-l-jackson-comes-to-texas-b9074445",
-          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQad4epma8PUL6rmo4msLpxvIAX76NwmHmUnoid5RQa_MtnSkuO42A1FatSM-g",
-          "source": "WSJ"
-        },
-        {
-          "title": "Meet the Cast of Taylor Sheridan’s Newest Spinoff, ‘Frisco King’",
-          "snippet": "",
-          "url": "https://people.com/meet-the-frisco-king-cast-12368617",
-          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQh-i6Z_jyMD-XuiJOfanLdZ3nnu0qUssFI61c5OG5_sht60rsVqrATH00K_gk",
-          "source": "People.com"
-        }
-      ],
-      "traffic_num": 1000,
-      "explore_url": "https://trends.google.com/trends/explore?q=taylor+sheridan+new+streaming+show&geo=US"
     }
   ],
   "youtube": [],
