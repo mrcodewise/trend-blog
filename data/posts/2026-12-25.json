@@ -1,7 +1,38 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2:52 PM ET",
+  "updated_at": "7:02 PM ET",
   "google_pool": [
+    {
+      "title": "flights canceled",
+      "traffic": "500000+",
+      "started": "Fri, 25 Dec 2026 15:20:00 -0800",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Rnno7SaeuuU3YEbH-UlS4gzJZVxthzWPfPZ9BuVMCaEugdAIjVepFEOSWMY",
+      "news": [
+        {
+          "title": "Winter storm leaves damage, flooding and a \"bumpy ride\" for holiday travelers",
+          "snippet": "",
+          "url": "https://www.cbsnews.com/news/winter-storm-damage-flooding-holiday-travel/",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Rnno7SaeuuU3YEbH-UlS4gzJZVxthzWPfPZ9BuVMCaEugdAIjVepFEOSWMY",
+          "source": "CBS News"
+        },
+        {
+          "title": "More than 400 flights canceled and thousands without power as storms stretch into Christmas Day",
+          "snippet": "",
+          "url": "https://www.nbcnews.com/news/us-news/flights-canceled-thousands-power-storms-christmas-day-rcna616400",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTuzSAFg61sySwYEOBgeB8SXCWemnDaHRBFO7lTjFze1m6-jvqJ1CqOOlz-TL4",
+          "source": "NBC News"
+        },
+        {
+          "title": "Potent US Christmas storm knocks out power and disrupts travel",
+          "snippet": "",
+          "url": "https://www.theguardian.com/us-news/2026/dec/25/us-winter-storm-christmas",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRTYlAIqvKXkFov8KcTdKIC2froYMbbFl9b2rvLQVBzcYzMI8uwmBQCyMBIKxI",
+          "source": "The Guardian"
+        }
+      ],
+      "traffic_num": 500000,
+      "explore_url": "https://trends.google.com/trends/explore?q=flights+canceled&geo=US"
+    },
     {
       "title": "nfl games today",
       "traffic": "20000+",
@@ -375,6 +406,37 @@
       "explore_url": "https://trends.google.com/trends/explore?q=hilary+swank&geo=US"
     },
     {
+      "title": "tyrese maxey",
+      "traffic": "1000+",
+      "started": "Fri, 25 Dec 2026 15:30:00 -0800",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTo0XxsgIaAKBs6rf_WH3cHufCD0KhtLAjk1S6BkeeOGoYG3aeNvSuD4axSVDw",
+      "news": [
+        {
+          "title": "Sixers' Nick Nurse addresses Tyrese Maxey-Anfernee Simons lineups",
+          "snippet": "",
+          "url": "https://sports.yahoo.com/nba/articles/sixers-nick-nurse-addresses-tyrese-182025394.html",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTo0XxsgIaAKBs6rf_WH3cHufCD0KhtLAjk1S6BkeeOGoYG3aeNvSuD4axSVDw",
+          "source": "Yahoo Sports"
+        },
+        {
+          "title": "76ers are refusing to scrap a backcourt experiment that is not working",
+          "snippet": "",
+          "url": "https://thesixersense.com/76ers-are-refusing-scrap-backcourt-experiment-that-not-working",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRJMjZtx3-SUFZxtycNmpNPg0sV9hO8S1VZ_r-0pYTqPFZ3u3-gXCaN9nqu0q0",
+          "source": "The Sixer Sense"
+        },
+        {
+          "title": "Nurse Keeps Maxey Simons Partnership in 76ers Rotation",
+          "snippet": "",
+          "url": "https://cwibc.co.id/en/nurse-maxey-simons-partnership-76ers",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSdoZcDZTyVLgK4rPxi8kz1NEDClVNcKU-ZLP6qJ1fMXUd4PhHpj_LGL4PK3NA",
+          "source": "cwibc.co.id"
+        }
+      ],
+      "traffic_num": 1000,
+      "explore_url": "https://trends.google.com/trends/explore?q=tyrese+maxey&geo=US"
+    },
+    {
       "title": "miami heat dancer collapse",
       "traffic": "500+",
       "started": "Thu, 24 Dec 2026 21:20:00 -0800",
@@ -559,6 +621,68 @@
       ],
       "traffic_num": 500,
       "explore_url": "https://trends.google.com/trends/explore?q=savion+williams&geo=US"
+    },
+    {
+      "title": "tacko fall",
+      "traffic": "500+",
+      "started": "Fri, 25 Dec 2026 15:20:00 -0800",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSOxqe141OCbv3VKPRGWMzzvvqQSjkfLQwWmymqaMdwXTiLgZ_pHEbbJgkCkgU",
+      "news": [
+        {
+          "title": "76ers’ Tacko Fall caught smiling while choking out Steven Adams has TV broadcast dying",
+          "snippet": "",
+          "url": "https://sports.yahoo.com/nba/articles/76ers-tacko-fall-caught-smiling-184838462.html",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSOxqe141OCbv3VKPRGWMzzvvqQSjkfLQwWmymqaMdwXTiLgZ_pHEbbJgkCkgU",
+          "source": "Yahoo Sports"
+        },
+        {
+          "title": "“You're Getting Manhandled”: Kevin Durant Urges Steven Adams to Get Revenge After Incident With 76ers Star",
+          "snippet": "",
+          "url": "https://www.newsbreak.com/essentially-sports-363861119/5089131014394-you-re-getting-manhandled-kevin-durant-urges-steven-adams-to-get-revenge-after-incident-with-76ers-star",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT3KKKb4p7UhXZhGCPdTWXz4VA1BPEE1alOudolKbZO3XdTsdwxOsCzQZgPmYc",
+          "source": "NewsBreak: Local News & Alerts"
+        },
+        {
+          "title": "Watch: Tacko left a scratch on Adams’ neck",
+          "snippet": "",
+          "url": "https://www.yardbarker.com/nba/articles/watch_tacko_left_a_scratch_on_adams_neck/s1_15653_44755228",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ59X4DEpwk52fw_eZrqFo-LXnMSCSScc0nRvcaSaEqY0LQMoExCMW_-4gFLzs",
+          "source": "Yardbarker"
+        }
+      ],
+      "traffic_num": 500,
+      "explore_url": "https://trends.google.com/trends/explore?q=tacko+fall&geo=US"
+    },
+    {
+      "title": "kevin hart",
+      "traffic": "500+",
+      "started": "Fri, 25 Dec 2026 15:10:00 -0800",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcS0es-vGnUKoyV_15KoVUJqwgoqQqrob0PnNAG3TSvGll1dF3GpL-47mI5RU1g",
+      "news": [
+        {
+          "title": "Kevin Hart Reveals the One Family Christmas Tradition He Can’t Give Up: ‘That’s All I Have as the Dad’",
+          "snippet": "",
+          "url": "https://people.com/kevin-hart-family-christmas-tradition-12404591",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcS0es-vGnUKoyV_15KoVUJqwgoqQqrob0PnNAG3TSvGll1dF3GpL-47mI5RU1g",
+          "source": "People.com"
+        },
+        {
+          "title": "All the Stars Who Celebrated Christmas 2026 in Matching Pajamas",
+          "snippet": "",
+          "url": "https://sg.news.yahoo.com/stars-celebrated-christmas-2026-matching-205600816.html",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ-O8ogEW5Xu5w1oawMbj3dY-_mr8RPo5sDfwE0D-pwTATcDZU81_cbupspSYA",
+          "source": "Yahoo News Singapore"
+        },
+        {
+          "title": "All the Stars Who Celebrated Christmas 2026 in Matching Pajamas",
+          "snippet": "",
+          "url": "https://people.com/celebrity-families-christmas-2026-matching-pjs-12415379",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaM5jrFYG_NnA0THh-9AbsjZeqpVK5j9fFi7aauFy1Dq_i28boPnSQKafmHek",
+          "source": "People.com"
+        }
+      ],
+      "traffic_num": 500,
+      "explore_url": "https://trends.google.com/trends/explore?q=kevin+hart&geo=US"
     },
     {
       "title": "power outage nyc",
@@ -902,6 +1026,192 @@
       "explore_url": "https://trends.google.com/trends/explore?q=mr.+irrelevant&geo=US"
     },
     {
+      "title": "kate hudson",
+      "traffic": "200+",
+      "started": "Fri, 25 Dec 2026 15:30:00 -0800",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDCQJP7ycbSGVO2-Jgw-ahEwId2pD0enicSIfEC6fbAz1agMWs8TuZ9r47ojE",
+      "news": [
+        {
+          "title": "Inside Kate Hudson’s Family Christmas Traditions: ‘We Always Get a Little Naked’ (Exclusive)",
+          "snippet": "",
+          "url": "https://people.com/inside-kate-hudson-family-christmas-traditions-exclusive-12403250",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDCQJP7ycbSGVO2-Jgw-ahEwId2pD0enicSIfEC6fbAz1agMWs8TuZ9r47ojE",
+          "source": "People.com"
+        },
+        {
+          "title": "Kate Hudson shares the surprisingly risqué way her family celebrates Christmas",
+          "snippet": "",
+          "url": "https://pagesix.com/2026/12/25/celebrity-news/kate-hudson-shares-the-surprisingly-risque-way-her-family-celebrates-christmas/",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcS2ZGghFHwsss6BkJw7IR9bGLtR6a7UKrISvShjJoY2XkU7b7u1nPB-2gOEzGQ",
+          "source": "Page Six"
+        },
+        {
+          "title": "Kate Hudson explains why family will ‘always get a little naked’ on Christmas",
+          "snippet": "",
+          "url": "https://ew.com/kate-hudson-explains-why-family-will-always-get-little-naked-christmas-12415601",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRhkNvvIL7Pd-6cYZ7Y03rOSyXUI1L3D-wGxuvgqrWot8d2d52FGRCWKJcq_Bw",
+          "source": "Entertainment Weekly"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=kate+hudson&geo=US"
+    },
+    {
+      "title": "club américa",
+      "traffic": "200+",
+      "started": "Fri, 25 Dec 2026 15:30:00 -0800",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTSCZK1AlO2oAZojW4TVYkEZa1cx8zjmn50XxdPk1fom_DUs9JeVhZDYn4JSbo",
+      "news": [
+        {
+          "title": "Los 5 jugadores que deberían irse del América en 2027",
+          "snippet": "",
+          "url": "https://www.si.com/es-us/los-5-jugadores-que-deberian-irse-del-america-en-2027",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTSCZK1AlO2oAZojW4TVYkEZa1cx8zjmn50XxdPk1fom_DUs9JeVhZDYn4JSbo",
+          "source": "Sports Illustrated"
+        },
+        {
+          "title": "¿Qué le falta al América de Almada? Las 4 zonas urgentes del mercado",
+          "snippet": "",
+          "url": "https://es-us.noticias.yahoo.com/deportes/falta-am%C3%A9rica-almada-4-zonas-212800995.html",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtwkKPmbwGt6jKYBys4AOtxKw3-mFjab52f6HBP_yizR_45d1cmSd58EnKpQg",
+          "source": "Yahoo"
+        },
+        {
+          "title": "América y las 3 BAJAS prácticamente CONFIRMADAS que tendrá para el Clausura 2027",
+          "snippet": "",
+          "url": "https://www.tvazteca.com/aztecadeportes/america-y-las-3-bajas-practicamente-confirmadas-que-tendra-para-el-clausura-2027/",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoaJfePvTWAq3jVgDm8apJuz3RV2TdzMiaC5DmO4nSJ9luIcnHgV1qj1VbMXc",
+          "source": "TV Azteca"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=club+am%C3%A9rica&geo=US"
+    },
+    {
+      "title": "timothy olyphant",
+      "traffic": "200+",
+      "started": "Fri, 25 Dec 2026 15:20:00 -0800",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcR5og6YfVbZmrgBQg5ZHUNESPiWlFicxviq0FSEyB-12OHLmwP19-ThX9ezJmM",
+      "news": [
+        {
+          "title": "Timothy Olyphant's 6-Part Masterpiece Western Will Hook You in Just 3 Minutes",
+          "snippet": "",
+          "url": "https://collider.com/justified-timothy-olyphant-opening-scene-western/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcR5og6YfVbZmrgBQg5ZHUNESPiWlFicxviq0FSEyB-12OHLmwP19-ThX9ezJmM",
+          "source": "Collider"
+        },
+        {
+          "title": "16 Years Later, Walton Goggins Still Hasn't Topped His 97% RT Crime Drama",
+          "snippet": "",
+          "url": "https://screenrant.com/justified-walton-goggins-best-show/",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRyxtunitdEKjmLK49ZNvYb5wgkacT3m9bIa-00fBGWXI2YiiR6j2VD2z5UlFQ",
+          "source": "ScreenRant"
+        },
+        {
+          "title": "Justified Builds Its Western Legacy Through Raylan and Boyd",
+          "snippet": "",
+          "url": "https://peradaban.id/en/justified-raylan-boyd-western-legacy",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcReV_VDja-tZLNTP5vOo5pAMFi2uM2-vMW4RjbB_BsikbBMOgrsRyz1Yk6TojA",
+          "source": "Peradaban.id"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=timothy+olyphant&geo=US"
+    },
+    {
+      "title": "druski",
+      "traffic": "200+",
+      "started": "Fri, 25 Dec 2026 15:20:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTLFaly_FNO7BbG9EzUHyxtJi-MfTZHaJwnjf-vofhQbhlDJhUdercnnAENvzQ",
+      "news": [
+        {
+          "title": "Druski mockumentary on Black megachurches follows comedic predecessors",
+          "snippet": "",
+          "url": "https://religionnews.com/2026/12/22/druski-mockumentary-on-black-megachurches-follows-comedic-predecessors/",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTLFaly_FNO7BbG9EzUHyxtJi-MfTZHaJwnjf-vofhQbhlDJhUdercnnAENvzQ",
+          "source": "Religion News Service"
+        },
+        {
+          "title": "Debate over Druski’s satire of Black megachurches",
+          "snippet": "",
+          "url": "https://www.newsnationnow.com/entertainment-news/debate-over-druskis-satire-black-megachurches/",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTH6fhaHz0YwDj1bCeBELzUHaRCBr_GzVd6Fh1Vb70gR1X39aca4D6jtzRCEzk",
+          "source": "NewsNation"
+        },
+        {
+          "title": "From Pulpit Profit to Constitutional Power:",
+          "snippet": "",
+          "url": "https://chicagocrusader.com/from-pulpit-profit-to-constitutional-power/",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTxUB3JFyOamYrkNvO-aDYPXU1Nz7vpT1sDckt8HmHdRXc35P3yBqqdVPorc7c",
+          "source": "The Chicago Crusader"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=druski&geo=US"
+    },
+    {
+      "title": "jake laravia",
+      "traffic": "200+",
+      "started": "Fri, 25 Dec 2026 15:10:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSiA-GgEoHb2DGpl_WCL_tXf6DtmaC9suK3o8PF0lZVAMZZQCxxXHbvsykFafg",
+      "news": [
+        {
+          "title": "Jake LaRavia is the ‘Glue Guy’ who holds the surging Lakers together",
+          "snippet": "",
+          "url": "https://www.latimes.com/sports/lakers/newsletter/2026-12-22/lakers-jake-laravia-contributions-team",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSiA-GgEoHb2DGpl_WCL_tXf6DtmaC9suK3o8PF0lZVAMZZQCxxXHbvsykFafg",
+          "source": "Los Angeles Times"
+        },
+        {
+          "title": "JJ Redick reveals secret to lasting in NBA after calling it a 'matter of survival'",
+          "snippet": "",
+          "url": "https://www.newsbreak.com/the-mirror-us-1900780/5088540978968-jj-redick-reveals-secret-to-lasting-in-nba-after-calling-it-a-matter-of-survival",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQfYKHLR1kwFAh9tnJx9AQHshxPztqDOf2SyGVx6Y5JqtN2CTFln7eOg8qxdek",
+          "source": "NewsBreak: Local News & Alerts"
+        },
+        {
+          "title": "Lakers coach points to starter’s ‘massive’ body part for clutch defense",
+          "snippet": "",
+          "url": "https://sports.yahoo.com/nba/articles/lakers-coach-points-starter-massive-045503585.html",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTpXcjjlGRkDPXK57J6lx1Nuvnac7eX8SR505Myue0LOCI1d41vAVDQ2UdePmg",
+          "source": "Yahoo Sports"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=jake+laravia&geo=US"
+    },
+    {
+      "title": "adem bona",
+      "traffic": "200+",
+      "started": "Fri, 25 Dec 2026 15:00:00 -0800",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQVvcC_TolAqEWElZL9uVai6Ae0_Fvm9BUXCAbTK-b5mljbrBlW03GBpQ3ZIXQ",
+      "news": [
+        {
+          "title": "Eastern Notes: Wilson, Powell, Harden, Hawks, Nets",
+          "snippet": "",
+          "url": "https://www.hoopsrumors.com/2026/12/eastern-notes-wilson-powell-harden-hawks-nets.html",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQVvcC_TolAqEWElZL9uVai6Ae0_Fvm9BUXCAbTK-b5mljbrBlW03GBpQ3ZIXQ",
+          "source": "Hoops Rumors"
+        },
+        {
+          "title": "Donte DiVincenzo (Achilles) officially available Friday",
+          "snippet": "",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-25/divincenzo-achilles-officially-available-friday",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSOcB03ga9TPpLkuOnaeLvHZK3tsAFpyU8D__tD7U_LqLWABAML_Q4SFPXa8uk",
+          "source": "NBC Sports"
+        },
+        {
+          "title": "With rookie Caleb Wilson close to a return the Bulls are hard to define",
+          "snippet": "",
+          "url": "https://chicago.suntimes.com/bulls/2026/12/25/with-rookie-caleb-wilson-close-bulls-hard-to-define",
+          "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRhsSbWU_wJcrvfqweoejLs804m9UhmHlmDiXhRQrp1xoNuA3xNj78RVl6uA58",
+          "source": "Chicago Sun-Times"
+        }
+      ],
+      "traffic_num": 200,
+      "explore_url": "https://trends.google.com/trends/explore?q=adem+bona&geo=US"
+    },
+    {
       "title": "is price chopper open on christmas day",
       "traffic": "100+",
       "started": "Fri, 25 Dec 2026 05:20:00 -0800",
@@ -934,6 +1244,37 @@
     }
   ],
   "google": [
+    {
+      "title": "flights canceled",
+      "traffic": "500000+",
+      "started": "Fri, 25 Dec 2026 15:20:00 -0800",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Rnno7SaeuuU3YEbH-UlS4gzJZVxthzWPfPZ9BuVMCaEugdAIjVepFEOSWMY",
+      "news": [
+        {
+          "title": "Winter storm leaves damage, flooding and a \"bumpy ride\" for holiday travelers",
+          "snippet": "",
+          "url": "https://www.cbsnews.com/news/winter-storm-damage-flooding-holiday-travel/",
+          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Rnno7SaeuuU3YEbH-UlS4gzJZVxthzWPfPZ9BuVMCaEugdAIjVepFEOSWMY",
+          "source": "CBS News"
+        },
+        {
+          "title": "More than 400 flights canceled and thousands without power as storms stretch into Christmas Day",
+          "snippet": "",
+          "url": "https://www.nbcnews.com/news/us-news/flights-canceled-thousands-power-storms-christmas-day-rcna616400",
+          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTuzSAFg61sySwYEOBgeB8SXCWemnDaHRBFO7lTjFze1m6-jvqJ1CqOOlz-TL4",
+          "source": "NBC News"
+        },
+        {
+          "title": "Potent US Christmas storm knocks out power and disrupts travel",
+          "snippet": "",
+          "url": "https://www.theguardian.com/us-news/2026/dec/25/us-winter-storm-christmas",
+          "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRTYlAIqvKXkFov8KcTdKIC2froYMbbFl9b2rvLQVBzcYzMI8uwmBQCyMBIKxI",
+          "source": "The Guardian"
+        }
+      ],
+      "traffic_num": 500000,
+      "explore_url": "https://trends.google.com/trends/explore?q=flights+canceled&geo=US"
+    },
     {
       "title": "nfl games today",
       "traffic": "20000+",
@@ -1057,37 +1398,6 @@
       ],
       "traffic_num": 2000,
       "explore_url": "https://trends.google.com/trends/explore?q=ryan+clark&geo=US"
-    },
-    {
-      "title": "movies",
-      "traffic": "2000+",
-      "started": "Fri, 25 Dec 2026 11:20:00 -0800",
-      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT4ZMTPVhBGZK0ft41gQN2xoRBZ_LmaEHhiGjJk4WpS96rM78fBGXzDbcA-3YQ",
-      "news": [
-        {
-          "title": "Shaquille O'Neal, Rob Gronkowski and more share their go-to Christmas movies of all time",
-          "snippet": "",
-          "url": "https://www.foxnews.com/outkick-sports/shaquille-oneal-rob-gronkowski-share-go-to-christmas-movies-all-time",
-          "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT4ZMTPVhBGZK0ft41gQN2xoRBZ_LmaEHhiGjJk4WpS96rM78fBGXzDbcA-3YQ",
-          "source": "Fox News"
-        },
-        {
-          "title": "Sick of Home Alone and Mariah Carey? Guardian writers share their alternative Christmas favourites",
-          "snippet": "",
-          "url": "https://www.theguardian.com/culture/2026/dec/21/alternative-christmas-film-tv-and-music-bjork-fantasia-sopranos-gremlins",
-          "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC8RV71eqZDGbV9kLzcfL8Wpl71Amaq269-jKKJAF0u-tZiVryl8q3Ifi9V3M",
-          "source": "The Guardian"
-        },
-        {
-          "title": "Try these three not-quite Christmas movies this holiday season",
-          "snippet": "",
-          "url": "https://www.npr.org/2026/12/24/nx-s1-6089116/try-these-three-not-quite-christmas-movies-this-holiday-season",
-          "picture": "",
-          "source": "NPR"
-        }
-      ],
-      "traffic_num": 2000,
-      "explore_url": "https://trends.google.com/trends/explore?q=movies&geo=US"
     }
   ],
   "youtube": [],
